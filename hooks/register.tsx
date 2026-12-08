@@ -60,6 +60,7 @@ const PHASES = [
       ['ship', 'pre-launch checklist'],
       ['reflect', 'review this session'],
       ['correct', 'make repeated mistakes impossible'],
+      ['no-prose', 'turn agent rules into checks'],
     ],
   },
   {
