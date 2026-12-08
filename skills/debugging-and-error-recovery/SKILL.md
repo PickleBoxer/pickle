@@ -12,7 +12,7 @@ metadata:
 
 Systematic debugging with structured triage. When something breaks, stop adding features, preserve evidence, and follow a structured process to find and fix the root cause. Guessing wastes time. The triage checklist works for test failures, build errors, runtime bugs, and production incidents.
 
-When a CLI captures or transforms evidence, apply the support criteria and failure-preserving patterns in `${CLAUDE_PLUGIN_ROOT}/references/agent-first-clis.md`.
+When a CLI captures or transforms evidence, apply the support criteria and failure-preserving patterns in `references/shared/agent-first-clis.md`.
 
 ## When to Use
 
