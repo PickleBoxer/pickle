@@ -33,7 +33,7 @@ Read whatever exists; don't assume:
 - MCP servers: those connected in this session (your own tool list) and those in `.mcp.json`. Servers added at user scope or by a plugin never appear in `.mcp.json`. Note docs tools (`laravel-boost`, Context7) and trackers (Linear, Atlassian for Jira); `laravel/boost` in `composer.lock` also counts
 - `CONSTRAINTS.md` at the root
 - Skills and agents that fit the stack: those in this session (your own lists), and those in `.claude/skills/` and `.claude/agents/`, where Laravel Boost installs `laravel-best-practices`
-- Monorepo signals: `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. Their absence means single-context, which is almost every repo.
+- [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Count contexts, not packages: a monorepo with many packages can share one language. There are several only when the same word means different things in two parts of the repo, and both meanings are right. Almost every repo has just one.
 
 ## 2. Present findings and ask
 
@@ -59,7 +59,7 @@ A GitHub or GitLab tracker needs a repo it can reach. When the user picks one an
 
 **Section B: Domain docs.** Default to **single-context**: one `GLOSSARY.md` and `docs/adr/` at the root. This fits almost every repo; take it without asking. If an ADR folder other than `docs/adr/` already holds ADRs, record that folder instead.
 
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to one `GLOSSARY.md` per context) only when exploration found monorepo signals, then confirm which layout they want.
+Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to one `GLOSSARY.md` per context) only when exploration found several bounded contexts, then confirm which layout they want.
 
 If no `GLOSSARY.md` exists, offer to seed one (recommended: **yes** when the code has a clear domain). On yes, spawn one Explore subagent (Agent tool, `subagent_type: Explore`) to list the domain nouns the code, tests and docs use, with the synonyms used for the same concept. From its findings, propose 5 to 15 terms, each with a one-sentence definition and an _Avoid_ line. Write only the terms the user confirms, with the **domain-modeling** skill (Skill tool, `pickle:domain-modeling`).
 
@@ -119,6 +119,8 @@ Before you add or escalate a rule, see `docs/agents/boundaries.md`.
 
 [one-line summary, such as "Laravel and React lanes, two checks"]. See `docs/agents/review.md`.
 ```
+
+On GitLab, end the Issue tracker summary with: "Write merge request (MR) descriptions with the `pickle:technical-writing` skill."
 
 Leave out the Boundaries section when the user said no in Section E, and the Review section when they said no in Section F.
 
