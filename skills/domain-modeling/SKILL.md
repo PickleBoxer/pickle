@@ -13,7 +13,7 @@ Actively build and sharpen the project's domain glossary as you design: challeng
 
 ## Where the glossary lives
 
-If `docs/agents/domain.md` exists, it names the layout; follow it. Otherwise most repos have a single context, with one `GLOSSARY.md` at the root:
+If `docs/agents/domain.md` exists, it names the layout; follow it. Otherwise most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense, with one `GLOSSARY.md` at the root:
 
 ```
 /

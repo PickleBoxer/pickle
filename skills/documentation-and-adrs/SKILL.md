@@ -60,7 +60,7 @@ Store ADRs in `docs/adr/` as `0001-slug.md`, with sequential numbering (unless t
 # ADR-001: Use PostgreSQL for primary database
 
 ## Status
-Proposed | Accepted | Superseded by ADR-XXX | Deprecated
+Proposed | Accepted
 
 ## Date
 2025-01-15
@@ -99,14 +99,15 @@ Use PostgreSQL with Prisma ORM.
 - Hosting on managed service (Supabase, Neon, or RDS)
 ```
 
-### ADR Lifecycle
+### When a Decision Changes
 
-```
-PROPOSED → ACCEPTED → (SUPERSEDED or DEPRECATED)
-```
+The code says *what* the app does and stays the source of truth for it. An ADR adds *why*. When the code moves on from an ADR:
 
-- **Don't delete old ADRs.** They capture historical context.
-- When a decision changes, write a new ADR that references and supersedes the old one.
+- Write a new ADR for the new decision, with the next number. Don't reuse a deleted ADR's number.
+- List the old approach under Alternatives Considered: "we did this, and dropped it, because ...".
+- Delete the old ADR. Git keeps it.
+
+Also delete any ADR that fails the three-part test above. When the project's convention keeps replaced ADRs with a status (such as `adr-tools new -s`), follow the convention instead.
 
 ## Inline Documentation
 
