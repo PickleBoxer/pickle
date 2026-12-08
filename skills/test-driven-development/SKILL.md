@@ -3,7 +3,7 @@ name: test-driven-development
 description: Drives changes with the red-green-refactor loop. Use when implementing logic, fixing a bug or changing behavior, or when asked to add tests, even when the code is pasted inline, the request does not mention tests and the answer looks obvious. Writes the failing test first, never the change alone.
 metadata:
   upstream: agent-skills/skills/test-driven-development
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Test-Driven Development

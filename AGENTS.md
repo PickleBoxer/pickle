@@ -4,7 +4,7 @@ Guide for agents working in this repo. `.claude/CLAUDE.md` imports this file (a 
 
 ## What pickle is
 
-A Claude Code plugin built on [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). The user starts `/pickle:pickle-mode <task>`: the vendored `using-agent-skills`, renamed and made user-only, which maps the task to the 24 workflow skills. pickle also ships fourteen skills from pstack: `typescript-best-practices`, `unslop`, `technical-writing` and the user-only `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words` and `no-prose` (ported, `no-comments` with its `comment-sicko` agent), `how`, `why`, `blast-radius` and the user-only `reflect` and `teach` (rewritten for Claude Code; `reflect` merges in mattpocock's `retro`). From mattpocock/skills it ships two extensions, `codebase-design` and `domain-modeling`, which workflow skills call, `prototype` (merged with pstack's Prototype playbook), and two user-only skills, `/pickle:setup` and `/pickle:improve-codebase-architecture`. Its own user-only `audit-architecture` audits how a codebase represents state and data. A mod in `hooks/` points people into pickle: a welcome band above the prompt, a `/pickle:pickle-mode` tip on the first task-shaped prompt (`/pickle:in-your-own-words` when it is long), a `/pickle:correct` suggestion after the first correction, a `/pickle:review` suggestion after a turn with edits, a `/pickle:reflect` suggestion after a review or ship with none, and the `/pickle-guide` pane. Origin and licenses: `CREDITS.md`.
+A Claude Code plugin built on [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). The user starts `/pickle:pickle-mode <task>`: the vendored `using-agent-skills`, renamed and made user-only, which maps the task to the 25 workflow skills. pickle also ships fourteen skills from pstack: `typescript-best-practices`, `unslop`, `technical-writing` and the user-only `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words` and `no-prose` (ported, `no-comments` with its `comment-sicko` agent), `how`, `why`, `blast-radius` and the user-only `reflect` and `teach` (rewritten for Claude Code; `reflect` merges in mattpocock's `retro`). From mattpocock/skills it ships two extensions, `codebase-design` and `domain-modeling`, which workflow skills call, `prototype` (merged with pstack's Prototype playbook), and two user-only skills, `/pickle:setup` and `/pickle:improve-codebase-architecture`. Its own user-only `audit-architecture` audits how a codebase represents state and data. A mod in `hooks/` points people into pickle: a welcome band above the prompt, a `/pickle:pickle-mode` tip on the first task-shaped prompt (`/pickle:in-your-own-words` when it is long), a `/pickle:correct` suggestion after the first correction, a `/pickle:review` suggestion after a turn with edits, a `/pickle:reflect` suggestion after a review or ship with none, and the `/pickle-guide` pane. Origin and licenses: `CREDITS.md`.
 
 ## Next
 
@@ -18,7 +18,7 @@ A Claude Code plugin built on [addyosmani/agent-skills](https://github.com/addyo
 .claude-plugin/plugin.json    manifest
 .github/workflows/            CI: validate, mod tests, check-refs
 skills/pickle-mode/           entry skill: vendored using-agent-skills, renamed and user-only on main
-skills/<agent-skills name>/   24 vendored workflow skills
+skills/<agent-skills name>/   25 vendored workflow skills
 skills/typescript-best-practices/   default TypeScript idioms
 skills/how/, skills/why/, skills/blast-radius/   investigation skills (pstack): how code works, why it is shaped that way, what a change breaks
 skills/unslop/, skills/technical-writing/   writing skills (pstack)
@@ -38,10 +38,10 @@ types/index.d.ts              the mod's state contract, named in plugin.json
 tests/                        the mod's tests, run by `claude plugin test .`
 tsconfig.json                 type-checks hooks/, types/ and tests/ against the engine's types
 references/                   vendored checklists and patterns shared by skills, commands and agents
-commands/                     9 vendored commands (/pickle:build, /pickle:ship, ...)
-agents/                       4 vendored agents (code-reviewer, security-auditor, test-engineer, web-performance-auditor), comment-sicko (pstack)
+commands/                     10 vendored commands (/pickle:build, /pickle:ship, ...)
+agents/                       5 vendored agents (code-reviewer, security-auditor, test-engineer, web-performance-auditor, accessibility-auditor), comment-sicko (pstack)
 LICENSES/                     agent-skills.txt, for every vendored file outside skills/; mattpocock-skills.txt
-evals/                        vendored from agent-skills: README.md, skill-impact.md and plugin/ (26 firing and 6 loading cases, plus 17 cases for the user-only skills, `/pickle:constraints` and `/pickle:review`)
+evals/                        vendored from agent-skills: README.md, skill-impact.md and plugin/ (28 firing and 6 loading cases, plus 17 cases for the user-only skills, `/pickle:constraints` and `/pickle:review`)
 docs/                         claude-code.md (native features, plugin and mod notes),
                               home-repo.md (guide: set up a home repo),
                               software-factory.md (guide: what a software factory is, set one up),

@@ -57,6 +57,7 @@ const PHASES = [
     items: [
       ['review', 'review the change'],
       ['webperf', 'audit web performance'],
+      ['a11y', 'audit accessibility'],
       ['ship', 'pre-launch checklist'],
       ['reflect', 'review this session'],
       ['correct', 'make repeated mistakes impossible'],

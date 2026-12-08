@@ -3,7 +3,7 @@ name: security-and-hardening
 description: Hardens code against vulnerabilities (OWASP Top Ten). Use when handling untrusted input, authentication, sessions or session cookies, data storage or third-party services, when auditing an input handler or login flow, when triaging dependency audits or supply-chain risk, or when GDPR or CCPA applies.
 metadata:
   upstream: agent-skills/skills/security-and-hardening
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Security and Hardening

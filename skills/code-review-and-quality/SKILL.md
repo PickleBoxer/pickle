@@ -3,7 +3,7 @@ name: code-review-and-quality
 description: Conducts multi-axis code review. Use before merging any change, and when asked to review a diff or pull request by you, another agent or a human, even when the diff is pasted inline and the review looks quick to do from reading it.
 metadata:
   upstream: agent-skills/skills/code-review-and-quality
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Code Review and Quality
@@ -220,6 +220,8 @@ Check the author's verification story:
 - Is there a before/after comparison?
 ```
 
+Before you run tests or probes yourself, confirm the checkout is clean and on the reviewed ref (`git status --short` is empty and `git rev-parse HEAD` matches the PR head), and name that ref in the review. A working copy can hold uncommitted edits from another session, so evidence from it may describe code that is not in the change.
+
 ## Multi-Model Review Pattern
 
 Use different models for different review perspectives:
@@ -380,6 +382,7 @@ For triaging `npm audit` findings and supply-chain risk (typosquatting, compromi
 ```
 ## See Also
 
+- For choosing parseable, non-interactive static-analysis commands, see `${CLAUDE_PLUGIN_ROOT}/references/agent-first-clis.md`
 - For detailed security review guidance, see `${CLAUDE_PLUGIN_ROOT}/references/security-checklist.md`
 - For performance review checks, see `${CLAUDE_PLUGIN_ROOT}/references/performance-checklist.md`
 

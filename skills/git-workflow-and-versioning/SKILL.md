@@ -3,7 +3,7 @@ name: git-workflow-and-versioning
 description: Structures git work: commits, branches, conflicts, pull requests and releases. Use when committing or writing a commit message, splitting a messy working tree into atomic commits, opening or reviewing a PR, or cutting a release with a version bump, tag and changelog, even when the diff is pasted inline and the message seems easy to write.
 metadata:
   upstream: agent-skills/skills/git-workflow-and-versioning
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Git Workflow and Versioning
@@ -154,9 +154,12 @@ refactor/<short-description>  → refactor/auth-module
 For parallel AI agent work, use git worktrees to run multiple branches simultaneously:
 
 ```bash
-# Create a worktree for a feature branch
-git worktree add ../project-feature-a feature/task-creation
-git worktree add ../project-feature-b feature/user-settings
+# Create worktrees on new feature branches
+git worktree add -b feature/task-creation ../project-feature-a
+git worktree add -b feature/user-settings ../project-feature-b
+
+# For an existing branch, pass the path first:
+# git worktree add ../project-feature-a feature/task-creation
 
 # Each worktree is a separate directory with its own branch
 # Agents can work in parallel without interfering
@@ -214,6 +217,8 @@ POTENTIAL CONCERNS:
 This pattern catches wrong assumptions early and gives reviewers a clear map of the change. The "DIDN'T TOUCH" section is especially important — it shows you exercised scope discipline and didn't go on an unsolicited renovation.
 
 ## Pre-Commit Hygiene
+
+For machine-consumed status, diff, and history output, use the stable Git formats and safety boundary in `${CLAUDE_PLUGIN_ROOT}/references/agent-first-clis.md`.
 
 Before every commit:
 

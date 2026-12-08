@@ -3,7 +3,7 @@ name: api-and-interface-design
 description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
 metadata:
   upstream: agent-skills/skills/api-and-interface-design
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # API and Interface Design

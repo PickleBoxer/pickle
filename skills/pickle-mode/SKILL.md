@@ -4,7 +4,7 @@ description: Runs a task through pickle's workflow skills, from spec and plannin
 disable-model-invocation: true
 metadata:
   upstream: agent-skills/skills/using-agent-skills
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # pickle-mode
@@ -47,6 +47,7 @@ Start at the first phase the task needs and work down. Skip the phases it doesn'
      - Too complex: the **code-simplification** skill (Skill tool, `pickle:code-simplification`)
      - Security concerns: the **security-and-hardening** skill (Skill tool, `pickle:security-and-hardening`)
      - Performance concerns: the **performance-optimization** skill (Skill tool, `pickle:performance-optimization`)
+     - Accessibility concerns: the **accessibility-engineering** skill (Skill tool, `pickle:accessibility-engineering`)
    - What could this change break outside the diff: the **blast-radius** skill (Skill tool, `pickle:blast-radius`)
 6. **Ship**
    - Committing or branching: the **git-workflow-and-versioning** skill (Skill tool, `pickle:git-workflow-and-versioning`)

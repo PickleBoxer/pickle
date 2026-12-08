@@ -12,7 +12,7 @@ Engineering workflow skills for Claude Code, built on Addy Osmani's [agent-skill
 ```
 
 - **Entry skill.** `pickle-mode` is agent-skills' `using-agent-skills`, rewritten on `main` and started only by you: a list of the workflow skills by phase, from Define to Ship, that it loads for the task, plus the operating rules every skill follows (surface assumptions, push back, keep scope, verify).
-- **24 workflow skills** from [agent-skills](https://github.com/addyosmani/agent-skills). pickle-mode picks from them, and they also load on their own when a task matches.
+- **25 workflow skills** from [agent-skills](https://github.com/addyosmani/agent-skills). pickle-mode picks from them, and they also load on their own when a task matches.
   - Define: `interview-me`, `idea-refine`, `spec-driven-development`, `constraint-driven-development`
   - Plan: `planning-and-task-breakdown`
   - Build: `incremental-implementation`, `test-driven-development`, `context-engineering`, `source-driven-development`, `doubt-driven-development`, `frontend-ui-engineering`, `api-and-interface-design`
@@ -79,6 +79,7 @@ Each run opens a session under **Scheduled** in the sidebar, with the report pat
 | Set the quality bar | `/pickle:constraints` |
 | Review before merge | `/pickle:review` |
 | Audit web performance | `/pickle:webperf` |
+| Audit accessibility | `/pickle:a11y` |
 | Simplify code | `/pickle:code-simplify` |
 | Ship | `/pickle:ship` |
 
@@ -92,7 +93,7 @@ pickle includes a mod that points you to the right command in the terminal and t
 
 ### Agents
 
-`code-reviewer`, `security-auditor`, `test-engineer` and `web-performance-auditor`. A project or user agent with the same name overrides pickle's. See [docs/agents.md](docs/agents.md).
+`code-reviewer`, `security-auditor`, `test-engineer`, `web-performance-auditor` and `accessibility-auditor`. A project or user agent with the same name overrides pickle's. See [docs/agents.md](docs/agents.md).
 
 Shared checklists (testing, security, performance, accessibility, observability, definition of done) live in [references/](references/). To roll pickle out on a new or existing codebase, see [docs/adoption-guide.md](docs/adoption-guide.md).
 

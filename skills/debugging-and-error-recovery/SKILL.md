@@ -3,7 +3,7 @@ name: debugging-and-error-recovery
 description: Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked broke, behavior doesn't match expectations, or any unexpected error appears. Use when asked what broke or why code throws, even when the diff or stack trace is pasted inline and the cause looks obvious.
 metadata:
   upstream: agent-skills/skills/debugging-and-error-recovery
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Debugging and Error Recovery
@@ -11,6 +11,8 @@ metadata:
 ## Overview
 
 Systematic debugging with structured triage. When something breaks, stop adding features, preserve evidence, and follow a structured process to find and fix the root cause. Guessing wastes time. The triage checklist works for test failures, build errors, runtime bugs, and production incidents.
+
+When a CLI captures or transforms evidence, apply the support criteria and failure-preserving patterns in `${CLAUDE_PLUGIN_ROOT}/references/agent-first-clis.md`.
 
 ## When to Use
 

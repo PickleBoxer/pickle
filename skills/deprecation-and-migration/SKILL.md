@@ -3,7 +3,7 @@ name: deprecation-and-migration
 description: Manages deprecations and migrations. Use when removing old systems, APIs or features, moving users to a new implementation, deciding whether to sunset code, or changing a production database schema without downtime (expand/contract).
 metadata:
   upstream: agent-skills/skills/deprecation-and-migration
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Deprecation and Migration

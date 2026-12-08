@@ -3,7 +3,7 @@ name: idea-refine
 description: Refines raw ideas into sharp, actionable concepts by diverging, then converging. Use when an idea is still vague or you want options before committing to a plan. Triggers on "ideate", "refine this idea" or "stress-test my plan".
 metadata:
   upstream: agent-skills/skills/idea-refine
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Idea Refine

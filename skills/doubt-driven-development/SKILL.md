@@ -3,7 +3,7 @@ name: doubt-driven-development
 description: Puts each non-trivial decision through a fresh-context adversarial review before it stands. Use when stress-testing a plan for hidden failure modes, in unfamiliar code, or when stakes are high (production auth, security logic, migrations, irreversible operations).
 metadata:
   upstream: agent-skills/skills/doubt-driven-development
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Doubt-Driven Development

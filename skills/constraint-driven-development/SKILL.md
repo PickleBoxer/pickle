@@ -3,7 +3,7 @@ name: constraint-driven-development
 description: Writes the project's quality bar to CONSTRAINTS.md, with default thresholds when the user has no number, and catches diffs that lower it (new suppressions, skipped or deleted tests, stripped assertions, stubs). Use for "set up constraints" or "define our standards", or when an agent silences checks to get to green.
 metadata:
   upstream: agent-skills/skills/constraint-driven-development
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Constraint-Driven Development

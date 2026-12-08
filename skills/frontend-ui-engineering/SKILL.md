@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: Builds production-quality, accessible, responsive UIs. Use when building or changing pages, components or layouts, meeting WCAG requirements, managing UI state, or when the output must not look AI-generated.
 metadata:
   upstream: agent-skills/skills/frontend-ui-engineering
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Frontend UI Engineering
