@@ -19,8 +19,8 @@ Before asking the user a "which approach" or "what should this do" question, che
 
 ## 2. Pick a branch
 
-- **"Does this logic or state model feel right?"** → [references/logic.md](references/logic.md). One shareable HTML file with free-play buttons and guided walkthroughs that push the model through cases that are hard to reason about on paper.
-- **"What should this look like?"** → [references/ui.md](references/ui.md). Several structurally different UI variants on one route, switched with a `?variant=` URL parameter and a floating bar.
+- **"Does this logic or state model feel right?"** → read [references/logic.md](references/logic.md).
+- **"What should this look like?"** → read [references/ui.md](references/ui.md).
 - **"Which approach behaves better?"** (timing, ordering, output, resource use) → the smallest script that exercises each approach on realistic input and prints what you are deciding on: the timing, the output, the order of events. No framework, no tests. The observation is the test.
 
 The branches produce very different artifacts, so getting this wrong wastes the prototype. If the question is ambiguous and the user can't be asked, pick the branch that matches the surrounding code (a backend module: logic; a page or component: UI) and state the assumption at the top of the prototype.
