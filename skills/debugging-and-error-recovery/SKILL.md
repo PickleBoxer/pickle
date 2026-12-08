@@ -79,7 +79,7 @@ Cannot reproduce on demand:
     └── Document the conditions observed and revisit when it recurs
 ```
 
-For test failures (npm shown — substitute the repository's own test command, per the test-driven-development skill's Discover the Stack First section):
+For test failures (npm shown — substitute the repository's own test command, per the Discover the Stack First section of the **test-driven-development** skill (Skill tool, `pickle:test-driven-development`)):
 ```bash
 # Run the specific failing test
 npm test -- --grep "test name"
@@ -166,7 +166,7 @@ it('finds tasks with special characters in title', async () => {
 });
 ```
 
-This test will prevent the same bug from recurring. It should fail without the fix and pass with it. When no cheap test path exists, follow the test-driven-development skill's Prove-It pattern for the closest check that can stand in.
+This test will prevent the same bug from recurring. It should fail without the fix and pass with it. When no cheap test path exists, follow the Prove-It pattern of the **test-driven-development** skill (Skill tool, `pickle:test-driven-development`) for the closest check that can stand in.
 
 If no test can reach the bug without mocking several layers, there is no good seam. Say so, and find where one belongs with the **codebase-design** skill (Skill tool, `pickle:codebase-design`).
 

@@ -20,7 +20,7 @@ Accessibility is not a polish step — it's a legal requirement in many jurisdic
 - When triaging axe-core or pa11y findings
 - When remediating verified accessibility violations
 
-**Do NOT use** for building new UI components from scratch; use `frontend-ui-engineering` for construction guidance. Do not use for backend-only changes, CLIs, or library code with no UI output.
+**Do NOT use** for building new UI components from scratch; use the **frontend-ui-engineering** skill (Skill tool, `pickle:frontend-ui-engineering`) for construction guidance. Do not use for backend-only changes, CLIs, or library code with no UI output.
 
 ## Workflow
 

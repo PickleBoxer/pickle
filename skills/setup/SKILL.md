@@ -142,4 +142,4 @@ For "other" trackers, write `docs/agents/issue-tracker.md` from the user's descr
 
 Tell the user setup is complete and what was written. They can edit `docs/agents/*.md` directly later; re-running this skill is only needed to switch issue trackers or start over.
 
-If the user said yes in Section D, run the constraint-driven-development skill now.
+If the user said yes in Section D, run the **constraint-driven-development** skill (Skill tool, `pickle:constraint-driven-development`) now.
