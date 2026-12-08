@@ -3,7 +3,7 @@ name: shipping-and-launch
 description: Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.
 metadata:
   upstream: agent-skills/skills/shipping-and-launch
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Shipping and Launch
@@ -217,7 +217,9 @@ class ErrorBoundary extends React.Component<React.PropsWithChildren> {
 }
 
 // Server-side error reporting
-app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+app.use((err: Error & { status?: number }, req: Request, res: Response, next: NextFunction) => {
+  if (err.status && err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: { code: 'CLIENT_ERROR', message: err.message } });
+
   reportError(err, {
     method: req.method,
     url: req.url,

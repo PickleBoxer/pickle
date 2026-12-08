@@ -37,6 +37,9 @@ node scripts/run-evals.js --behavioral test-driven-development --eval 1   # run 
 `--eval <id>` selects one behavioral case by its integer `id` (including `0`)
 and also works with `--dry-run`. Unknown or invalid IDs fail before execution;
 omitting the selector runs every case as before.
+Unknown options, duplicate flags, unexpected arguments, and missing or invalid
+values fail before any eval runs. `--dry-run` requires `--behavioral`;
+`--min-rank1` applies only to deterministic runs.
 
 Tier 3 supports two behavioral artifact kinds. `execution` is the default: each eval runs in a throwaway git repository, real project inputs from `files[]` are materialized out of `evals/fixtures/` and committed as the baseline, and the grader judges the full `--output-format stream-json --verbose` execution trace, including tool calls. `dialogue` is reserved for skills whose deliverable is the conversation itself; it needs no fixture, and the grader judges the assistant's conversational turns without requiring file edits or commands. Claiming `dialogue` is a human-reviewed exemption, not a general escape hatch for execution skills.
 
@@ -54,6 +57,57 @@ call. A returned failed probe may still recover before completion. Failed or
 incomplete executions retain `.execution.raw.txt` and `.execution.error.txt`
 beside the case's result slot, produce no score, and do not stop later cases.
 These latest-attempt diagnostics are cleared when that case is rerun.
+Grader timeouts and other subprocess failures retain the completed trace in
+`.execution.raw.txt`, partial grader output in `.grading.raw.txt`, and the
+error in `.grading.error.txt`. Remaining cases still run, and the command
+exits nonzero. Rerunning a case clears its previous failure artifacts. With
+`--record`, and on `--regrade`, the failure is also kept in the grading
+attempt beside the record, with status `error`, so no grade attempt is lost.
+
+### Record once, regrade a changed rubric
+
+Use `--record` to keep a generation for later grading, and `--model` to pin the
+requested executor and grader model:
+
+```bash
+node scripts/run-evals.js --behavioral documentation-and-adrs --record --model <model>
+node scripts/run-evals.js --regrade <printed-record-path> --rubric evals/cases/documentation-and-adrs.json --model <model>
+```
+
+Recording is opt-in. Each eval writes a unique `*.record.json` in `evals/results/`
+**before** calling the grader. It contains the exact stream-json trace, skill
+text, original eval, generation timestamp, requested model, observed executor
+model (when present), Claude Code version (or `null` if unavailable), and a
+SHA-256 digest of that evidence. The existing latest-run `*.grading.json` output
+is still written as usual. An execution that stops incomplete is not graded
+and saves no record. These local records contain full transcripts and
+may include fixture data; review them before sharing.
+
+Records list what was staged for the executor: `staged` holds every file
+copied from the skill directory and the root `references/`, by its path in the
+repository layout, with a SHA-256 of its bytes, taken before the executor runs.
+This describes files supplied by the harness, not files the agent actually read,
+and it is not an inventory of arbitrary filesystem or network access. Replay
+requires the list to include the skill's `SKILL.md`, matching the recorded skill
+text, and only paths under `skills/<name>/` or `references/`.
+
+Regrade uses the full case-file format above and selects the recorded skill and
+eval ID. Only `expectations` and `expected_output` may differ; the grader still
+scores `expectations`, as in a normal run. A changed task or modified record is
+rejected before any Claude invocation. The digest detects accidental changes,
+not authenticity: someone who edits both the evidence and digest can replace it.
+Replay uses the saved evidence without loading today's skill or fixtures, and
+labels the result **historical**, not a new test of the current skill. Holding
+the transcript fixed removes generation variance; LLM grading can still vary.
+
+Every grading attempt gets its own `*.record.json.attempt-<id>.json` beside the
+record, containing the rubric, model request, CLI version, timestamp, raw output
+and parsed grade, or an error. The grader's resolved model remains `unknown`
+because its text response does not identify it. A replay never overwrites the
+record, earlier attempts, or latest-run grading files. If grading fails, retry
+with `--regrade` without paying for generation again. `--dry-run` validates and
+prints the plan without invoking Claude or writing files. Unrecorded older runs
+cannot be reconstructed as records.
 
 ## Plugin evals (Claude Code)
 
@@ -83,6 +137,8 @@ The test-driven-development clause, re-tuned for the current router (claude-opus
 The review clause, extended for the plainest phrasing (claude-opus-5-5 pinned, Claude Code 2.1.319). The #612 clause left "Review this diff before I merge it" at 3 of 9; on 2.1.319 it is 3 of 12, the model reviewing the diff directly with no verdict and no severity labels. `code-review-fires-on-plain-request` is that prompt with the diff pasted. Adding that the review may look quick to do from reading the diff took it to 12 of 12. A version that also said what the skill adds (a verdict and a severity on every finding) scored the same 12 of 12, so it was dropped: the trigger carries it, which fits what #612 found about describing what the skill adds. Under the kept clause the nine adjacent requests #612 measured, each with the same diff pasted (simplify, debug, commit message, changelog, security check, performance, add tests, implement, explain), stayed at 0 of 27; both stays-quiet cases stayed at 0 of 3; and `code-review-fires` stayed at 3 of 3 with its severity labels and the planted off-by-one.
 
 The same lever, applied to debugging-and-error-recovery (claude-opus-5-5 pinned, Claude Code 2.1.312, three runs per prompt per description). With the original description, "what broke?" with the diff pasted, "why does this throw?" with the stack trace and function pasted, and "this worked yesterday and now returns the wrong total" with the function pasted fired the skill 0 of 3 each: the model answered in one turn with no tool call. A first clause, naming the request and saying the skill applies even when the code, diff or error output is pasted inline, moved almost nothing on this CLI (0 of 6, 0 of 3, 1 of 3). What worked was adding that the cause may look obvious from reading it, and what the reply must still do: name the cause, make the minimal fix, say how to confirm it. That clause took the three prompts to 9 of 9, 3 of 3 and 3 of 3, and left four adjacent must-not-fire prompts with the same pasted code (add tests, simplify, review, make it fast) at 0 of 12 under every variant. `debugging-fires-on-pasted-diff` and `debugging-stays-quiet-on-review` are the pair: the first is the pasted pagination diff with "what broke?", the second the same diff as a review request, which must not pull the debugging skill in (0 of 6, both arms). The judge on the first grades what the skill adds: the cause named precisely, the one-token fix, and a way to confirm it. Both arms name the cause and the fix; with the plugin every reply also says to re-run the failing test or add a boundary test, and without it none does, so the judge passed 3 of 3 with and 0 of 3 without. A first judge that also required a worked reproduction and a regression assertion failed both arms 0 of 3, hiding that difference, so the thing to grade is the confirmation step the baseline skips.
+
+The same lever, applied to performance-optimization (claude-opus-5-5 pinned, Claude Code 2.1.332). `perf-fires-on-pasted-slow-function` is "This takes four seconds on two million rows. How do I make it fast?" with an O(n²) dedupe pasted. With the original description it fired 0 of 12: the model swapped in a Set and answered directly. The clause names the two requests (why code is slow, how to make it fast) and says the skill applies even when the code is pasted inline and the fix looks obvious, with no sentence after it. It fired 12 of 12. `perf-stays-quiet-on-simplify` (a readability request on the same function) stayed at 0 of 6, `simplify-stays-quiet-on-make-it-fast` at 0 of 3, and #612's nine adjacent requests with the same function pasted (simplify, debug, commit message, changelog, security, review, add tests, implement, explain) at 0 of 27. Both arms find the bottleneck and the Set fix; what the skill adds is its Verify step, timing the old and the new version on the same input before keeping the change. With the plugin every reply said so; without it, 4 of 12 mentioned measuring, as a bare "time it to confirm". The judge grades exactly that and passed 2 of 6 with the plugin (8 of 18 votes) and 0 of 6 without (0 of 18), so the gap is real but the judge is noisy here. A first judge that also required a regression guard failed every reply in both arms, since almost none offer one, and hid the difference.
 
 ## Eval case format
 

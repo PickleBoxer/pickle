@@ -3,7 +3,7 @@ name: documentation-and-adrs
 description: Records decisions and documentation, and detects when documentation has drifted from the code it describes. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, when docs may be stale or out of sync with the code they describe, when working out which module docs are still accurate, or when setting up a check so docs cannot silently go out of date again.
 metadata:
   upstream: agent-skills/skills/documentation-and-adrs
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Documentation and ADRs
@@ -275,13 +275,17 @@ A document that was true when written still reads as authoritative after the cod
 ```bash
 code=$(git log -1 --format=%H -- src/rate-limiter.js)
 doc=$(git log -1 --format=%H -- docs/rate-limiter.md)
-if [ "$code" = "$doc" ]; then echo "current: changed together"
+shallow=$(git rev-parse --git-path shallow)
+if [ -z "$code" ] || [ -z "$doc" ]; then echo "can't tell: no commit touches one of the paths"
+elif [ -f "$shallow" ] && grep -qx -e "$code" -e "$doc" "$shallow"; then
+  echo "can't tell: shallow boundary commit, older history was not fetched"
+elif [ "$code" = "$doc" ]; then echo "current: changed together"
 elif git merge-base --is-ancestor "$doc" "$code"; then echo "stale: code changed after the doc"
 elif git merge-base --is-ancestor "$code" "$doc"; then echo "current: doc changed after the code"
 else echo "can't tell"; fi
 ```
 
-Unordered history (divergent branches, a rebase, a shallow clone) means "can't tell". Say that; never report it as current.
+Unordered history (divergent branches, a rebase, a pair cut apart by a shallow boundary) means "can't tell". Say that; never report it as current. A shallow clone fails at its boundary, where git treats the oldest fetched commit as a root: every path last changed below the cut resolves to that commit, so two such paths compare equal and the check reports "current: changed together" for files that never moved together. With `--depth 1` that boundary is the tip, which is why every path resolves to it. When both commits are newer than the boundary, nothing the check reads was cut off and the normal answer stands, so don't bail out on the clone merely being shallow. CI checkouts are shallow by default, so ask for history (`git fetch --unshallow`) before answering when the answer matters. Two empty answers — a path that was renamed, a typo, an untracked file — are no evidence of a shared change either.
 
 When you correct a doc that has a change log, append a dated entry that says why it changed. Never rewrite or collapse earlier entries: git keeps the old text, but the log is the only record of the reasons.
 

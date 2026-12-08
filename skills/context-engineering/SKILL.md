@@ -3,7 +3,7 @@ name: context-engineering
 description: Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project.
 metadata:
   upstream: agent-skills/skills/context-engineering
-  upstream-version: 0.6.16
+  upstream-version: 0.6.19
 ---
 
 # Context Engineering
@@ -91,6 +91,8 @@ Load the relevant spec section when starting a feature. Don't load the entire sp
 ### Level 3: Relevant Source Files
 
 Before editing a file, read it. Before implementing a pattern, find an existing example in the codebase.
+
+For search commands used to collect context, follow `${CLAUDE_PLUGIN_ROOT}/references/agent-first-clis.md`: bound the search, preserve empty-result exit semantics, and choose structured output only when another command will parse it.
 
 **Pre-task context loading:**
 1. Read the file(s) you'll modify
