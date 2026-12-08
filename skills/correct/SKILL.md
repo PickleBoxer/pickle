@@ -5,7 +5,7 @@ argument-hint: "[mistake class, or nothing to mine the history]"
 disable-model-invocation: true
 metadata:
   upstream: pstack/skills/correct
-  upstream-version: 0.15.48
+  upstream-version: 0.15.51
 ---
 
 # Correct

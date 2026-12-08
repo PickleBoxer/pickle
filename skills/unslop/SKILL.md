@@ -4,7 +4,7 @@ description: Removes AI writing patterns (AI vocabulary, filler, hedging, em das
 argument-hint: "[file, diff or text]"
 metadata:
   upstream: pstack/skills/unslop
-  upstream-version: 0.15.43
+  upstream-version: 0.15.51
 ---
 
 # Unslop

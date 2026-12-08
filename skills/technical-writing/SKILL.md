@@ -4,7 +4,7 @@ description: Applies a layered technical-writing standard (Diátaxis modes, Goog
 argument-hint: "[file or topic]"
 metadata:
   upstream: pstack/skills/technical-writing
-  upstream-version: 0.15.43
+  upstream-version: 0.15.51
 ---
 
 # Technical writing

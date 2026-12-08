@@ -5,7 +5,7 @@ argument-hint: "[description of what you're building]"
 disable-model-invocation: true
 metadata:
   upstream: pstack/skills/reframe
-  upstream-version: 0.15.48
+  upstream-version: 0.15.51
 ---
 
 # Reframe

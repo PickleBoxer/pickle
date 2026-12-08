@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "[files, diff or PR]"
 metadata:
   upstream: pstack/skills/no-comments
-  upstream-version: 0.15.48
+  upstream-version: 0.15.51
 ---
 
 # No comments

@@ -5,7 +5,7 @@ argument-hint: "[change, subsystem or question]"
 disable-model-invocation: true
 metadata:
   upstream: pstack/skills/teach
-  upstream-version: 0.15.43
+  upstream-version: 0.15.51
 ---
 
 # Teach

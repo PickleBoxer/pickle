@@ -5,7 +5,7 @@ argument-hint: "[session ID | path to .jsonl | last N] [focus]"
 disable-model-invocation: true
 metadata:
   upstream: pstack/skills/reflect
-  upstream-version: 0.15.43
+  upstream-version: 0.15.51
 ---
 
 # Reflect

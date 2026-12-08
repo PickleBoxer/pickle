@@ -4,7 +4,7 @@ description: Finds why code is shaped the way it is, from git history, PRs, issu
 argument-hint: "[code, decision or question]"
 metadata:
   upstream: pstack/skills/why
-  upstream-version: 0.15.43
+  upstream-version: 0.15.51
 ---
 
 # Why

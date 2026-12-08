@@ -5,7 +5,7 @@ argument-hint: "[ask, thread or report]"
 disable-model-invocation: true
 metadata:
   upstream: pstack/skills/in-your-own-words
-  upstream-version: 0.15.48
+  upstream-version: 0.15.51
 ---
 
 # In your own words

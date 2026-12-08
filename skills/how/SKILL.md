@@ -4,7 +4,7 @@ description: Explains how a part of the codebase works (architecture, runtime fl
 argument-hint: "[subsystem, feature or question]"
 metadata:
   upstream: pstack/skills/how
-  upstream-version: 0.15.43
+  upstream-version: 0.15.51
 ---
 
 # How
