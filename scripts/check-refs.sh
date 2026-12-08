@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fails when a skill or agent mention does not resolve, when a called
-# skill is user-only, when pickle-mode names a skill bare, when an extension is missing or shows in the / menu, or when
+# skill is user-only, when pickle-mode names a skill bare, when an extension is missing or shows in the / menu,
+# when a skill links outside its folder or a references/shared/ copy differs from references/, or when
 # UPSTREAM.md disagrees with the files: rows, grafted sections, and vendored Notes against the
 # vendor/agent-skills branch.
 # Run from anywhere: bash scripts/check-refs.sh
@@ -66,7 +67,7 @@ done < <(grep -noE '\*\*[a-z0-9-]+\*\* \(/pickle:[a-z0-9-]+\)' $shipped)
 # files, resolve from the linking file. ${CLAUDE_PLUGIN_ROOT}/ paths anywhere resolve from the repo
 # root (anchors ignored).
 while IFS= read -r f; do
-  re='\]\([^) ]+\)'; case "$f" in skills/*) re="$re|\`references/[^\` ]+\`";; esac
+  re='\]\([^) ]+\)'; case "$f" in skills/*) re="$re|\`(\.\./)*references/[^\` ]+\`";; esac
   while IFS=: read -r l t; do
     t=${t#](}; t=${t%)}; t=${t#\`}; t=${t%\`}; t=${t%%#*}
     case "$t" in ""|*://*|mailto:*|'${CLAUDE_PLUGIN_ROOT}/'*) continue;; esac
@@ -77,13 +78,13 @@ while IFS=: read -r f l t; do
   t=${t#'${CLAUDE_PLUGIN_ROOT}/'}; t=${t%%#*}
   [ -e "$t" ] || err "$f:$l: \${CLAUDE_PLUGIN_ROOT}/$t does not resolve"
 done < <(grep -noE '\$\{CLAUDE_PLUGIN_ROOT\}/[A-Za-z0-9_./-]+[A-Za-z0-9_-]' $shipped)
-# Upstream's per-skill copies of shared checklists: pickle links the one in references/ instead.
+# Skills read only their own folder, so `npx skills add <skill>` works: ${CLAUDE_PLUGIN_ROOT} is
+# substituted only in plugin installs. Shared checklists are linked as references/shared/ copies.
 while IFS=: read -r f l _; do
-  err "$f:$l: links a references/shared/ copy, link \${CLAUDE_PLUGIN_ROOT}/references/ (scripts/vendor-sync.sh rewrites it)"
-done < <(grep -noE '(\.\./)*references/shared/' $shipped)
-for d in skills/*/references/shared; do
-  [ -e "$d" ] && err "$d: upstream's copy of shared checklists, delete it (pickle ships references/ once)"
-done
+  err "$f:$l: \${CLAUDE_PLUGIN_ROOT} in a skill, link a file inside the skill (references/shared/ for root references/)"
+done < <(grep -rnoE '\$\{CLAUDE_PLUGIN_ROOT\}' skills)
+bash scripts/sync-shared-references.sh --check >/dev/null \
+  || err "references/shared/ copies differ from references/. Run: bash scripts/sync-shared-references.sh (--check lists them)"
 
 # pickle-mode routes by name: every workflow skill in it must be a checked call, never bare.
 # Upstream writes bare names, so a merge can bring one in. Drop the call forms, then look for leftovers.

@@ -52,7 +52,7 @@ A subagent sees none of this conversation. Each brief carries:
   - Where were pure functions extracted for testability, while the bugs hide in how they're called (no **locality**)?
   - Where do modules leak across their seams, for example the same rule in two places?
   - What is untested, or hard to test through its current interface?
-- what to return, per candidate: files, the friction with file and line evidence, the deletion test result ("concentrates" or "just moves"), the dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`, as in `${CLAUDE_PLUGIN_ROOT}/skills/codebase-design/references/deepening.md`), and any ADR it would contradict
+- what to return, per candidate: files, the friction with file and line evidence, the deletion test result ("concentrates" or "just moves"), the dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`, as in the deepening reference of the codebase-design skill), and any ADR it would contradict
 
 Keep a candidate only when deleting the shallow modules would concentrate complexity behind a smaller interface. If a candidate contradicts an ADR, keep it only when the friction is real enough to reopen the ADR, and mark it.
 

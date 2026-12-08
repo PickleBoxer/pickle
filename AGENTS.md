@@ -46,7 +46,7 @@ docs/                         claude-code.md (native features, plugin and mod no
                               home-repo.md (guide: set up a home repo),
                               software-factory.md (guide: what a software factory is, set one up),
                               agents.md and adoption-guide.md (vendored)
-scripts/                      check-refs.sh (CI), upstream-diff.sh and vendor-sync.sh (maintainer)
+scripts/                      check-refs.sh (CI), sync-shared-references.sh, upstream-diff.sh and vendor-sync.sh (maintainer)
 UPSTREAM.md                   upstream source and version per pickle file
 ```
 
@@ -70,11 +70,12 @@ claude plugin test .
 claude --plugin-dir ~/dev/code/pickle
 ```
 
-`check-refs.sh` fails when a skill or agent mention does not resolve, a called skill is user-only, a skill has unknown frontmatter (`--strict` does not check it), `pickle-mode` names a skill without the call form, or `UPSTREAM.md` disagrees with the files (rows, grafted headings, and vendored Notes against `vendor/agent-skills`). `claude plugin test .` runs the mod's tests in `tests/`. To type-check the mod, load pickle once with `--plugin-dir` so the engine writes `.claude-plugin/types/`, then run `tsc -p .`.
+`check-refs.sh` fails when a skill or agent mention does not resolve, a skill uses `${CLAUDE_PLUGIN_ROOT}` or a `references/shared/` copy differs from `references/` (it runs `sync-shared-references.sh --check`), a called skill is user-only, a skill has unknown frontmatter (`--strict` does not check it), `pickle-mode` names a skill without the call form, or `UPSTREAM.md` disagrees with the files (rows, grafted headings, and vendored Notes against `vendor/agent-skills`). `claude plugin test .` runs the mod's tests in `tests/`. To type-check the mod, load pickle once with `--plugin-dir` so the engine writes `.claude-plugin/types/`, then run `tsc -p .`.
 
 ## Vendored skills
 
-- `scripts/vendor-sync.sh [ref]` copies every `vendored` row from agent-skills to the `vendor/agent-skills` branch, at the pickle path its row names, and prints the commit, merge and push commands. Push `vendor/agent-skills` with `main`: CI runs `check-refs.sh` against `origin/vendor/agent-skills`. It rewrites upstream names to `pickle:<name>` and repo paths to `${CLAUDE_PLUGIN_ROOT}`. Agent names stay bare so projects can override them.
+- `scripts/vendor-sync.sh [ref]` copies every `vendored` row from agent-skills to the `vendor/agent-skills` branch, at the pickle path its row names, and prints the commit, merge and push commands. Push `vendor/agent-skills` with `main`: CI runs `check-refs.sh` against `origin/vendor/agent-skills`. It rewrites upstream names to `pickle:<name>` and repo paths in commands and agents to `${CLAUDE_PLUGIN_ROOT}`. Agent names stay bare so projects can override them.
+- Skills read only their own folder, so `npx skills add <skill>` works: no `${CLAUDE_PLUGIN_ROOT}` under `skills/`. A skill links a root `references/` checklist as `references/shared/<file>.md` (`../references/shared/<file>.md` from its own `references/`). After editing a root reference or such a link, run `bash scripts/sync-shared-references.sh` to rewrite the copies; after a vendor merge, run it to resolve conflicts in them.
 - Edit vendored files on `main`. The merge keeps those edits. After a merge, set the agent-skills Baseline and every `vendored` row to the new version and commit. A `vendored` row's Notes say "on `main`" exactly when the file differs from `vendor/agent-skills`.
 - To stop syncing a skill, change its row to `rewritten` and keep your copy in the next merge.
 - A row's Notes record pickle's deviations, not fixed decisions. On each upstream update, check every Note the update touches again: upstream may have settled it the other way (often from its own evals), and then upstream's version replaces pickle's.

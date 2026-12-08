@@ -169,7 +169,7 @@ When using an external tracker, note it in `tasks/plan.md` (e.g. "Tasks tracked 
 
 ### Scratch Folder
 
-The active plan always lives in `tasks/`. Big work keeps its hub, tickets, research and inputs in `.scratch/<slug>/`, and a plan set aside for other work is parked there with its spec. Layout, parking and resuming: `${CLAUDE_PLUGIN_ROOT}/references/scratch-folder.md`.
+The active plan always lives in `tasks/`. Big work keeps its hub, tickets, research and inputs in `.scratch/<slug>/`, and a plan set aside for other work is parked there with its spec. Layout, parking and resuming: `references/shared/scratch-folder.md`.
 
 ## Plan Document Template
 
@@ -264,4 +264,4 @@ Before starting implementation, confirm:
 
 ## See Also
 
-Acceptance criteria are per-task and answer "did we build the right thing?". They sit on top of the project-wide Definition of Done, the standing bar every task clears before it counts as done. See `${CLAUDE_PLUGIN_ROOT}/references/definition-of-done.md`.
+Acceptance criteria are per-task and answer "did we build the right thing?". They sit on top of the project-wide Definition of Done, the standing bar every task clears before it counts as done. See `references/shared/definition-of-done.md`.
