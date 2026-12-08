@@ -3,8 +3,8 @@
 # `vendored` row with an `as:` source in UPSTREAM.md (skills, commands, agents, shared references,
 # eval cases, docs), copied to its pickle path. metadata.upstream is added to skills, and names and
 # paths are rewritten for pickle: agent-skills:<x> and the vendored /command names become
-# pickle:<x>, and shared reference paths in SKILL.md files, and repo-relative paths in commands and
-# agents, become ${CLAUDE_PLUGIN_ROOT} paths. Other files keep upstream's relative paths, which
+# pickle:<x>, and shared reference paths in skills (upstream's references/shared/ copies, which are
+# dropped), and repo-relative paths in commands and agents, become ${CLAUDE_PLUGIN_ROOT} paths. Other files keep upstream's relative paths, which
 # match pickle's layout. Agent names stay bare, as
 # upstream calls them, so a project or user agent with the same name overrides pickle's. Stages the result in a worktree of the vendor branch and prints the
 # commit, merge and push commands. Commits nothing, touches no other branch.
@@ -65,6 +65,9 @@ while IFS='|' read -r item path; do
   [ -e "$src/$path" ] || { echo "vendor-sync: $path does not exist upstream at ${sha:0:7}" >&2; exit 1; }
   mkdir -p "$wt/$(dirname "$item")"
   cp -R "$src/$path" "$wt/$item"
+  # Upstream copies shared checklists into each skill for per-skill installs. pickle ships whole,
+  # so its skills link the one copy in references/ (rewritten below) and drop theirs.
+  rm -rf "$wt/$item/references/shared"
   sk="$wt/$item/SKILL.md"
   if [ -f "$sk" ]; then
     cp "$src/LICENSE" "$wt/$item/LICENSE"
@@ -93,6 +96,9 @@ find "$wt" -name '*.md' -type f ! -path '*/.git/*' | while read -r f; do
     s/\bagent-skills:([a-z0-9-]+)/pickle:$1/g;
     s{(?<![\w./:-])/($c)(?![\w-])}{/pickle:$1}g if length $c;
     s{(?:\.\./){2}references/}{\$\{CLAUDE_PLUGIN_ROOT\}/references/}g if $ARGV =~ m{/skills/[^/]+/SKILL\.md$};
+    s{(?<![\w./\}-])references/shared/}{\$\{CLAUDE_PLUGIN_ROOT\}/references/}g if $ARGV =~ m{/skills/[^/]+/SKILL\.md$};
+    s{(?<![\w./\}-])\.\./references/shared/}{\$\{CLAUDE_PLUGIN_ROOT\}/references/}g
+      if $ARGV =~ m{/skills/[^/]+/references/[^/]+\.md$};
     s{(?<![\w./\}-])skills/([a-z0-9-]+)/SKILL\.md}{\$\{CLAUDE_PLUGIN_ROOT\}/skills/$1/SKILL.md}g unless $doc;
     s{(?<![\w./\}-])references/([a-z0-9-]+\.md)}{\$\{CLAUDE_PLUGIN_ROOT\}/references/$1}g
       if $ARGV =~ m{/(commands|agents)/[^/]+$};

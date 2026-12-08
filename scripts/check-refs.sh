@@ -77,6 +77,13 @@ while IFS=: read -r f l t; do
   t=${t#'${CLAUDE_PLUGIN_ROOT}/'}; t=${t%%#*}
   [ -e "$t" ] || err "$f:$l: \${CLAUDE_PLUGIN_ROOT}/$t does not resolve"
 done < <(grep -noE '\$\{CLAUDE_PLUGIN_ROOT\}/[A-Za-z0-9_./-]+[A-Za-z0-9_-]' $shipped)
+# Upstream's per-skill copies of shared checklists: pickle links the one in references/ instead.
+while IFS=: read -r f l _; do
+  err "$f:$l: links a references/shared/ copy, link \${CLAUDE_PLUGIN_ROOT}/references/ (scripts/vendor-sync.sh rewrites it)"
+done < <(grep -noE '(\.\./)*references/shared/' $shipped)
+for d in skills/*/references/shared; do
+  [ -e "$d" ] && err "$d: upstream's copy of shared checklists, delete it (pickle ships references/ once)"
+done
 
 # pickle-mode routes by name: every workflow skill in it must be a checked call, never bare.
 # Upstream writes bare names, so a merge can bring one in. Drop the call forms, then look for leftovers.
