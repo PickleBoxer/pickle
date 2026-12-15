@@ -41,6 +41,7 @@ These sit beside the workflow skills: pickle-mode routes to some of them, workfl
 | `in-your-own-words` | user-only | Restates your goal and the problem behind it in plain words, changes nothing and asks if it got it right, so a misreading costs one message | `/pickle:in-your-own-words`, with the ask, thread or report |
 | `setup` | user-only | Records where your issues and domain docs live, in `docs/agents/` | `/pickle:setup`, once per repo |
 | `reflect` | user-only | Reviews a finished session and proposes fixes, checks and scripts first, then skill edits and pointers. Applies only the rows you approve | `/pickle:reflect`, with a session ID, a `.jsonl` path or `last N` |
+| `handoff` | user-only | Writes the session into a handoff document for another repo, tool or person: goal, state, decisions, check results and open questions, with each claim marked verified or assumed. To continue or copy a session in Claude Code, use the native `/compact`, `/branch` or `/fork` instead | `/pickle:handoff`, with what the next session is for and an optional path |
 | `improve-codebase-architecture` | user-only | Scans for shallow modules worth deepening, writes an offline HTML report to `docs/agents/reports/` and grills you through the one you pick | `/pickle:improve-codebase-architecture`, or as a weekly [scheduled report](#scheduled-reports) |
 | `audit-architecture` | user-only | Reviews every subsystem for simpler ways to represent state and data, verifies each finding and writes a P0 to P3 report to `docs/agents/reports/`. Every run audits the whole codebase | `/pickle:audit-architecture`, with an optional path, or as a [scheduled report](#scheduled-reports) |
 | `no-comments` | user-only | Hands the comments to the `comment-sicko` agent, which deletes every comment outside a short keep list and flags the code a comment was excusing. Fixes the accepted flags and offers a type, test or lint for each claimed constraint | `/pickle:no-comments`, with optional files or a diff |
@@ -104,7 +105,7 @@ Shared checklists (testing, security, performance, accessibility, observability,
 - Agent names stay bare, so your own agents can override them.
 - Vendored skills will be trimmed where evals show they are too long or overlap.
 - `typescript-best-practices`, `how`, `why`, `technical-writing`, `unslop`, `blast-radius`, `reflect`, `teach`, `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words` and `no-prose` are added from pstack. `reflect` also takes the environment checks from Matt Pocock's `retro`.
-- `codebase-design`, `domain-modeling`, `setup`, `improve-codebase-architecture` and `prototype` are added from Matt Pocock's skills, `prototype` merged with pstack's Prototype playbook. ADRs default to `docs/adr/`.
+- `codebase-design`, `domain-modeling`, `setup`, `improve-codebase-architecture`, `handoff` and `prototype` are added from Matt Pocock's skills, `prototype` merged with pstack's Prototype playbook. ADRs default to `docs/adr/`.
 
 ## Install
 
@@ -165,7 +166,7 @@ claude --allowedTools TaskCreate
 
 ## Credits
 
-Built on Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills), with `typescript-best-practices`, `how`, `why`, `technical-writing`, `unslop`, `blast-radius`, `reflect`, `teach`, `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words` and `no-prose` from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), and `codebase-design`, `domain-modeling`, `setup`, `improve-codebase-architecture` and `prototype` from Matt Pocock's [skills](https://github.com/mattpocock/skills). See [CREDITS.md](CREDITS.md).
+Built on Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills), with `typescript-best-practices`, `how`, `why`, `technical-writing`, `unslop`, `blast-radius`, `reflect`, `teach`, `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words` and `no-prose` from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), and `codebase-design`, `domain-modeling`, `setup`, `improve-codebase-architecture`, `handoff` and `prototype` from Matt Pocock's [skills](https://github.com/mattpocock/skills). See [CREDITS.md](CREDITS.md).
 
 ## License
 
