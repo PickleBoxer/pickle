@@ -68,7 +68,7 @@ If versions are missing or ambiguous, **ask the user**. Don't guess — the vers
 
 ### Step 2: Fetch Official Documentation
 
-If `docs/agents/sources.md` exists, query the docs tool it names first (such as Laravel Boost's `search-docs`, which answers for the installed versions), and fall back to fetching the page.
+If a docs tool is connected in this session (such as Laravel Boost's `search-docs`, which answers for the installed versions), query it before fetching a page.
 
 Fetch the specific documentation page for the feature you're implementing. Not the homepage, not the full docs — the relevant page.
 
@@ -187,6 +187,14 @@ Verify before using in production.
 ```
 
 Honesty about what you couldn't verify is more valuable than false confidence.
+
+**Save the source:** if the project's instructions list no docs source for this stack, end your reply by offering to add one: the docs tool you used, if any, and the official docs page for the installed version as the fallback. Write it only on a yes, one line per stack under `## Docs sources` in `CLAUDE.md`, or in `AGENTS.md` when there is no `CLAUDE.md` or it only imports `AGENTS.md`, outside any generated block.
+
+```markdown
+## Docs sources
+
+- Laravel 12: Boost `search-docs`, then https://laravel.com/docs/12.x
+```
 
 ## Common Rationalizations
 
