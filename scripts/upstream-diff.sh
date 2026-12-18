@@ -6,18 +6,18 @@
 #
 # Usage: bash scripts/upstream-diff.sh [-p]     -p prints full diffs instead of stats
 # Env:   PSTACK_UPSTREAM_DIR, a clone of https://github.com/cursor/plugins
-#        (default ~/dev/code/cursor-plugins)
+#        (default ~/dev/code/personal/cursor-plugins)
 #        AGENT_SKILLS_UPSTREAM_DIR, a clone of https://github.com/addyosmani/agent-skills
-#        (default ~/dev/code/agent-skills)
+#        (default ~/dev/code/personal/agent-skills)
 #        MP_SKILLS_UPSTREAM_DIR, a clone of https://github.com/mattpocock/skills
-#        (default ~/dev/code/mattpocock-skills)
+#        (default ~/dev/code/personal/mattpocock-skills)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 full=0; [ "${1:-}" = "-p" ] && full=1
-plugins=${PSTACK_UPSTREAM_DIR:-$HOME/dev/code/cursor-plugins}
-agentskills=${AGENT_SKILLS_UPSTREAM_DIR:-$HOME/dev/code/agent-skills}
-mpskills=${MP_SKILLS_UPSTREAM_DIR:-$HOME/dev/code/mattpocock-skills}
+plugins=${PSTACK_UPSTREAM_DIR:-$HOME/dev/code/personal/cursor-plugins}
+agentskills=${AGENT_SKILLS_UPSTREAM_DIR:-$HOME/dev/code/personal/agent-skills}
+mpskills=${MP_SKILLS_UPSTREAM_DIR:-$HOME/dev/code/personal/mattpocock-skills}
 
 # Sources: UPSTREAM.md Baseline name | clone | folder in the clone | source prefix in rows |
 # manifest with the version | list upstream files no row covers (1) or only the taken rows (0).

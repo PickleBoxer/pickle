@@ -11,14 +11,14 @@
 #
 # Usage: bash scripts/vendor-sync.sh [ref]     ref defaults to upstream origin/HEAD
 # Env:   AGENT_SKILLS_UPSTREAM_DIR, a clone of https://github.com/addyosmani/agent-skills
-#        (default ~/dev/code/agent-skills)
+#        (default ~/dev/code/personal/agent-skills)
 #        VENDOR_WORKTREE, where the vendor branch is checked out
 #        (default $TMPDIR/pickle-vendor-agent-skills)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 branch=vendor/agent-skills
-repo=${AGENT_SKILLS_UPSTREAM_DIR:-$HOME/dev/code/agent-skills}
+repo=${AGENT_SKILLS_UPSTREAM_DIR:-$HOME/dev/code/personal/agent-skills}
 tmp=${TMPDIR:-/tmp}
 wt=${VENDOR_WORKTREE:-${tmp%/}/pickle-vendor-agent-skills}
 wt=${wt%/}
