@@ -10,11 +10,20 @@ Invoke the **incremental-implementation** skill (Skill tool, `pickle:incremental
 - **`/pickle:build`** — implement the *next* pending task, then stop (careful, one slice at a time).
 - **`/pickle:build auto`** — generate the plan if needed, get a single approval, then implement *every* task without stopping between them.
 
-`$ARGUMENTS` selects the mode. Treat `auto` (canonical) or `all` as autonomous mode; anything else (or empty) is the default single-task mode. Any other word is a slug: run the plan parked in `.scratch/<slug>/`, as `${CLAUDE_PLUGIN_ROOT}/references/scratch-folder.md` describes. Below, `SPEC.md`, `SPEC-<change>.md`, `tasks/plan.md` and `tasks/todo.md` then mean the files in that folder. Note: autonomous mode is not faster *per task* — it runs the same test-driven loop — it only removes the human stepping *between* tasks.
+`$ARGUMENTS` selects the mode. Treat `auto` (canonical) or `all` as autonomous mode; anything else (or empty) is the default single-task mode. Any other word is the slug of a task folder. Note: autonomous mode is not faster *per task* — it runs the same test-driven loop — it only removes the human stepping *between* tasks.
+
+## Task folder
+
+Tasks live in `.agents/tasks/<slug>/` in the main checkout, as `${CLAUDE_PLUGIN_ROOT}/references/task-folder.md` describes. `plan.md` and `todo.md` below mean the files in the selected folder:
+
+- With a slug: that folder.
+- Without one: the only folder whose `todo.md` says `Status: in-progress`, or else the only `open` one. If several match, list them and ask.
+
+Set the status to `in-progress` when you start and `done` when every task is checked off. The folder is kept out of git, so never stage it.
 
 ## Default: one task
 
-Pick the next pending task from the plan. If `tasks/plan.md` says tasks live in an issue tracker, read the open items from there, following `docs/agents/issue-tracker.md` when it exists. Then:
+Pick the next unchecked task from `todo.md`. If there is no task folder for this work, create one first. Then:
 
 1. Read the task's acceptance criteria
 2. Load relevant context (existing code, patterns, types)
@@ -23,17 +32,17 @@ Pick the next pending task from the plan. If `tasks/plan.md` says tasks live in 
 5. Check for regressions per the repository's test policy: the full suite, unless the policy defers it
 6. Run the build to verify compilation
 7. Commit with a descriptive message
-8. Mark the task complete and stop
+8. Check the task off in `todo.md` and stop
 
 ## Autonomous: the whole plan (`/pickle:build auto`)
 
 Use this once a spec exists and you want to collapse plan + build into one run. It removes the manual stepping between tasks — **not** the verification. Every task still earns a passing test and its own commit.
 
 1. **Require a spec.** Look only for a spec at a known path: `SPEC.md` at the repo root, a root-level `SPEC-<change>.md` delta spec (per the Spec Evolution section of the **spec-driven-development** skill (Skill tool, `pickle:spec-driven-development`) — when one exists and the run is building that follow-up change, it takes precedence over `SPEC.md`; if there are several, use the one whose `Status:` line is not `implemented`, and if more than one remains, ask which change to build), `docs/SPEC.md`, or a file under `spec/`. A README or arbitrary doc does **not** count. If none exists, stop and tell the user to run `/pickle:spec` first — do not invent requirements.
-2. **Establish a clean baseline.** Run `git status --porcelain`. If there are uncommitted changes outside the expected planning artifacts (`SPEC.md`, root-level `SPEC-*.md`, `docs/SPEC.md`, `spec/*`, `tasks/plan.md`, `tasks/todo.md`, `.scratch/<slug>/`), stop and ask the user to commit, stash, or confirm how to handle them. Autonomous per-task commits must not absorb unrelated local work, or the clean-rollback guarantee breaks.
-3. **Plan if needed.** If there is no `tasks/plan.md`, invoke the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`) to generate one, and record the spec it was generated from as a `Source spec: <path>` line at the top of the plan (e.g. `Source spec: SPEC-ocr.md`). If `tasks/plan.md` already exists, reuse it only when its `Source spec:` line matches the spec selected in step 1. On a mismatch — including an older plan with no `Source spec:` line — stop and ask the user whether to archive or replace it; never silently execute a plan generated from a different spec.
-4. **Single checkpoint.** Present the full plan and wait for an unambiguous affirmative (e.g. "approve", "go", "yes"). Treat hedged responses ("looks reasonable", "I guess") as **not** approved. This is the only human gate — after approval, run autonomously. If you generated `tasks/plan.md`, commit it as a single preparatory commit now so it doesn't bleed into the first task's commit.
-5. **Execute every task in dependency order.** Use each task's declared dependencies; if they aren't explicit, execute in the order the plan lists them. For each task, run the full default loop above (RED → GREEN → regression → build → commit → mark complete). Stage only the files that task touched plus its task-status update — never `git add -A` blindly — and make one commit per task so any point is a clean rollback.
+2. **Establish a clean baseline.** Run `git status --porcelain`. If there are uncommitted changes outside the expected planning artifacts (`SPEC.md`, root-level `SPEC-*.md`, `docs/SPEC.md`, `spec/*`), stop and ask the user to commit, stash, or confirm how to handle them. Autonomous per-task commits must not absorb unrelated local work, or the clean-rollback guarantee breaks.
+3. **Plan if needed.** If no task folder that is still `open` or `in-progress` has a `plan.md` for the spec from step 1, invoke the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`) to generate one, and record the spec it was generated from as a `Source spec: <path>` line at the top of the plan (e.g. `Source spec: SPEC-ocr.md`). Reuse an existing plan only when its `Source spec:` line matches that spec. If the user named a slug and its plan does not match, or has no `Source spec:` line, stop and ask; never silently execute a plan generated from a different spec.
+4. **Single checkpoint.** Present the full plan and wait for an unambiguous affirmative (e.g. "approve", "go", "yes"). Treat hedged responses ("looks reasonable", "I guess") as **not** approved. This is the only human gate — after approval, run autonomously.
+5. **Execute every task in dependency order.** Use each task's declared dependencies; if they aren't explicit, execute in the order the plan lists them. For each task, run the full default loop above (RED → GREEN → regression → build → commit → mark complete). Stage only the files that task touched — never `git add -A` blindly — and make one commit per task so any point is a clean rollback.
 6. **Stop and ask the user** (do not push through) when:
    - a test can't be made to pass or the build breaks without an obvious fix → follow the **debugging-and-error-recovery** skill (Skill tool, `pickle:debugging-and-error-recovery`)
    - the spec is ambiguous, or a task needs a decision the spec doesn't cover

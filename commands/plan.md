@@ -14,6 +14,6 @@ Invoke the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-a
 5. Add checkpoints between phases
 6. Present the plan for human review
 
-Save the plan to tasks/plan.md and record the task list in the task list target that the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`) defines (default tasks/todo.md).
+Record the tasks in `.agents/tasks/<slug>/todo.md` and the plan in `plan.md` beside it, as Output Files in the skill describes. Put the issue, if there is one, in the `Source:` line.
 
-If tasks/plan.md or tasks/todo.md already exists with unchecked tasks for different work, stop and ask before writing: finish it, discard it, or park it in `.scratch/<slug>/` as the skill's Scratch Folder describes. Never silently overwrite an incomplete plan.
+Different work gets a new folder. Never overwrite another folder's plan or tasks.

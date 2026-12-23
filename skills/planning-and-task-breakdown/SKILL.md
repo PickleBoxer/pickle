@@ -34,7 +34,7 @@ Before writing any code, operate in read-only mode:
 - Map dependencies between components
 - Note risks and unknowns
 
-**Do NOT write code during planning.** The output is a plan document saved to `tasks/plan.md` and a task list recorded in the task list target (see Output Files; default `tasks/todo.md`), not implementation.
+**Do NOT write code during planning.** The output is a task list in `.agents/tasks/<slug>/todo.md` and, when needed, a plan document in `plan.md` beside it (see Output Files), not implementation.
 
 ### Step 2: Identify the Dependency Graph
 
@@ -82,7 +82,7 @@ Each vertical slice delivers working, testable functionality.
 
 ### Step 4: Write Tasks
 
-Each task follows this structure, whether it lands in the markdown task list or as an item in an external tracker (see Output Files):
+Each task follows this structure:
 
 ```markdown
 ## Task [N]: [Short descriptive title]
@@ -116,7 +116,7 @@ Arrange tasks so that:
 3. Verification checkpoints occur after every 2-3 tasks
 4. High-risk tasks are early (fail fast)
 
-Add explicit checkpoints to the task list target:
+Add explicit checkpoints to the task list:
 
 ```markdown
 ## Checkpoint: After Tasks 1-3
@@ -146,30 +146,19 @@ If a task is L or larger, it should be broken into smaller tasks. An agent perfo
 
 ## Output Files
 
-- **Plan document:** Save the implementation plan to `tasks/plan.md`. This is always a markdown file — design decisions, risks, and open questions don't map cleanly onto individual tracker issues.
-- **Task list:** Record each task in the **task list target** (defined below).
+Each piece of work has its own task folder, `.agents/tasks/<slug>/` in the main checkout, kept out of git. Before writing, follow `references/shared/task-folder.md`: how to find or create the folder, the slug, the `Status:` and `Source:` lines, and where research and inputs go.
 
-Create the `tasks/` directory if it does not exist.
+- **Task list:** record every task and checkpoint in the folder's `todo.md`, always, in the Step 4 structure.
+- **Plan document:** save design decisions, risks and open questions to the folder's `plan.md`. Skip it when there is one task and nothing to decide.
 
-**Never overwrite an incomplete plan.** Before writing `tasks/plan.md` or `tasks/todo.md`, check whether they already exist and still contain unchecked tasks:
+**Never overwrite an incomplete plan.** Run `ls` on `.agents/tasks/` first:
 
-- Same work being replanned (the user asked to revise or extend this plan) → update the existing files in place.
-- Different work → **stop and ask.** The unchecked tasks may be mid-build in another session. Do not delete, overwrite, or rename the existing files on your own; present the conflict and let the user decide (finish the old plan first, explicitly discard it, park it in `.scratch/<slug>/` as in Scratch Folder below, or tell you where the new plan should go).
+- Same work being replanned (the user asked to revise or extend this plan) → update its files in place.
+- Different work → a new folder. Leave the other folders alone: their unchecked tasks may be mid-build in another session.
 
-The same rule applies to an external task list target: never bulk-close or delete another plan's open tracker items to make room for new ones.
+### External Tracker
 
-### Task List Target
-
-The task list target is where tasks and checkpoints are recorded. It is defined once, here; every other reference in this skill defers to it.
-
-- **Default: a checklist-style markdown file at `tasks/todo.md`.** This is the convention the `/pickle:build` command and other downstream tooling expect. Use it unless the project says otherwise.
-- **External tracker:** if `docs/agents/issue-tracker.md` exists, follow it: it names the tracker and says what "publish to the issue tracker" means. Local markdown there means no tracker: keep the default `tasks/todo.md`. Otherwise, if the project's agent rules (`CLAUDE.md`, `AGENTS.md`, etc.) or the user designate an issue tracker (e.g. GitHub Issues, Jira, Linear, `bd`/beads), create one tracker item per task instead of writing `tasks/todo.md`. Map the Step 4 structure onto the tracker's fields: acceptance criteria and verification steps in the item body, dependencies via the tracker's linking mechanism (`bd dep add`, "blocked by", etc.). Record Step 5 checkpoints as tracker items too, or as a checklist in the plan document if the tracker has no natural equivalent.
-
-When using an external tracker, note it in `tasks/plan.md` (e.g. "Tasks tracked in Linear project FOO") so downstream steps and future sessions know where to look, and keep the plan document's Task List section as an ordered index of tracker item IDs or links rather than a duplicate checklist.
-
-### Scratch Folder
-
-The active plan always lives in `tasks/`. Big work keeps its hub, tickets, research and inputs in `.scratch/<slug>/`, and a plan set aside for other work is parked there with its spec. Layout, parking and resuming: `references/shared/scratch-folder.md`.
+The local task list is the default and is always there. An external tracker (Linear, GitHub Issues, Jira, `bd`/beads) sits beside it: name the issue in the `Source:` line and keep the breakdown local. Create tracker items for tasks only when the user asks, following `docs/agents/issue-tracker.md` when it exists. Then add each item's ID to its task in `todo.md`, and never bulk-close or delete another plan's open items.
 
 ## Plan Document Template
 
@@ -188,22 +177,22 @@ Source spec: [path to the spec this plan was generated from, e.g. SPEC.md or SPE
 ## Task List
 
 ### Phase 1: Foundation
-- [ ] Task 1: ...
-- [ ] Task 2: ...
+- Task 1: ...
+- Task 2: ...
 
 ### Checkpoint: Foundation
 - [ ] Tests pass, builds clean
 
 ### Phase 2: Core Features
-- [ ] Task 3: ...
-- [ ] Task 4: ...
+- Task 3: ...
+- Task 4: ...
 
 ### Checkpoint: Core Features
 - [ ] End-to-end flow works
 
 ### Phase 3: Polish
-- [ ] Task 5: ...
-- [ ] Task 6: ...
+- Task 5: ...
+- Task 6: ...
 
 ### Checkpoint: Complete
 - [ ] All acceptance criteria met
@@ -218,7 +207,7 @@ Source spec: [path to the spec this plan was generated from, e.g. SPEC.md or SPE
 - [Question needing human input]
 ```
 
-When tasks live in an external tracker, keep the Task List section above as an ordered index of tracker item IDs or links instead of a duplicate checklist.
+The Task List section is the overview by phase. Full tasks live in `todo.md`, and that is where they are checked off.
 
 ## Parallelization Opportunities
 
@@ -236,13 +225,13 @@ When multiple agents or sessions are available:
 | "The tasks are obvious" | Write them down anyway. Explicit tasks surface hidden dependencies and forgotten edge cases. |
 | "Planning is overhead" | Planning is the task. Implementation without a plan is just typing. |
 | "I can hold it all in my head" | Context windows are finite. Written plans survive session boundaries and compaction. |
-| "The old `tasks/plan.md` is stale, I'll just replace it" | Unchecked tasks may be mid-build in another session. Overwriting them destroys work state that exists nowhere else. Stop and ask. |
+| "That old task folder is stale, I'll just reuse it" | Unchecked tasks may be mid-build in another session. Overwriting them destroys work state that exists nowhere else, not even in git. Make a new folder. |
 
 ## Red Flags
 
 - Starting implementation without a written task list
-- Overwriting a `tasks/plan.md` or `tasks/todo.md` that still has unchecked tasks for different work, without asking
-- Writing `tasks/todo.md` when the project has designated an external tracker (or scattering tasks across both)
+- Writing into a task folder that belongs to different work
+- Tasks recorded only in an external tracker, or tracker items created without the user asking
 - Tasks that say "implement the feature" without acceptance criteria
 - No verification steps in the plan
 - All tasks are XL-sized
@@ -256,8 +245,8 @@ Before starting implementation, confirm:
 - [ ] Every task has acceptance criteria
 - [ ] Every task has a verification step
 - [ ] Task dependencies are identified and ordered correctly
-- [ ] Tasks are recorded in the task list target (default `tasks/todo.md`)
-- [ ] No pre-existing incomplete plan was overwritten without explicit user confirmation
+- [ ] Tasks are recorded in `.agents/tasks/<slug>/todo.md`, and `git status` does not show the folder
+- [ ] No other task folder was changed
 - [ ] No task touches more than ~5 files
 - [ ] Checkpoints exist between major phases
 - [ ] The human has reviewed and approved the plan

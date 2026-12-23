@@ -40,9 +40,9 @@ _Avoid_: cron skill, background job
 One extra check a project adds to code review, listed in its `docs/agents/review.md`: a skill or agent run as a subagent on the changed files of one type. Written by setup, run by code-review-and-quality.
 _Avoid_: review pass, reviewer plugin
 
-**Scratch folder**:
-The folder `.scratch/<slug>/` that holds big work's hub, tickets, research and inputs, and a parked plan with its spec. The active spec and plan stay in `SPEC.md` and `tasks/`. Layout in `references/scratch-folder.md`.
-_Avoid_: work folder, feature folder, scratch pad
+**Task folder**:
+The folder `.agents/tasks/<slug>/` that holds one piece of work's tasks, plan, research and inputs. Always local and kept out of git; an external tracker issue is linked from it. The spec stays in `SPEC.md`. Layout in `references/task-folder.md`.
+_Avoid_: scratch folder, work folder, feature folder
 
 ## Evals
 
