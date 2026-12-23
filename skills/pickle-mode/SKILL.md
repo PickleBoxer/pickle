@@ -130,4 +130,4 @@ Code your own change made dead (the function you replaced, an import nothing use
 
 When a skill has a verification step, the task is not complete until it passes. For a code change, show the evidence: passing tests, build output or runtime data.
 
-Per-skill verification is the local check. The project-wide bar that applies to *every* change, regardless of which skill is active, is the Definition of Done: tests pass, no regressions, behavior verified at runtime, docs updated. See `references/shared/definition-of-done.md`. It complements each task's acceptance criteria rather than replacing them.
+Per-skill verification is the local check. The project-wide bar that applies to *every* change, regardless of which skill is active, is the Definition of Done. It applies in stages, per task, per feature and per release: see `references/shared/definition-of-done.md`. It complements each task's acceptance criteria rather than replacing them.

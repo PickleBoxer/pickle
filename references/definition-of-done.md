@@ -16,7 +16,7 @@ The two are complementary. A task is done only when **its** acceptance criteria 
 
 ## The Standing Checklist
 
-Apply this to every change before declaring it done.
+Every change clears this list in stages: per task, per feature and per release, as How to Apply describes.
 
 ### Correctness
 - [ ] All acceptance criteria for the task are met
@@ -52,7 +52,7 @@ The depth behind these items lives in `code-review-and-quality` (the five-axis r
 
 ## How to Apply
 
-- **Per task**: confirm the Correctness and Quality sections before checking the task off.
+- **Per task**: confirm the Correctness and Quality sections before checking the task off. A change that is not part of a feature also clears any later item it touches, such as docs for a changed public interface.
 - **Per feature**: confirm Integration and Documentation before considering the feature complete.
 - **Per release**: the full checklist is the floor; `shipping-and-launch` adds the deploy-specific gates on top.
 
