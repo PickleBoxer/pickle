@@ -44,6 +44,8 @@ For each slice:
 4. **Commit** -- save your progress with a descriptive message (see `git-workflow-and-versioning` for atomic commit guidance)
 5. **Move to the next slice** — carry forward, don't restart
 
+Keep the slices as tasks in `.agents/tasks/<slug>/todo.md`, as `references/shared/task-folder.md` describes, and check each one off when it is verified.
+
 ## Slicing Strategies
 
 ### Vertical Slices (Preferred)
@@ -136,6 +138,8 @@ NOTICED BUT NOT TOUCHING:
 - The auth middleware could use better error messages (separate task)
 → Want me to create tasks for these?
 ```
+
+On a yes, give each its own task folder with `Status: open`.
 
 ### Rule 1: One Thing at a Time
 
@@ -248,6 +252,7 @@ After completing all increments for a task:
 - [ ] The build is clean
 - [ ] The feature works end-to-end as specified
 - [ ] No uncommitted changes remain
+- [ ] Every task in `todo.md` is checked off and its status is `done`
 
 ## See Also
 

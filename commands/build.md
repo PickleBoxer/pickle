@@ -14,7 +14,7 @@ Invoke the **incremental-implementation** skill (Skill tool, `pickle:incremental
 
 ## Task folder
 
-Tasks live in `.agents/tasks/<slug>/` in the main checkout, as `${CLAUDE_PLUGIN_ROOT}/references/task-folder.md` describes. `plan.md` and `todo.md` below mean the files in the selected folder:
+Tasks live in `.agents/tasks/<slug>/`, as `${CLAUDE_PLUGIN_ROOT}/references/task-folder.md` describes. `plan.md` and `todo.md` below mean the files in the selected folder:
 
 - With a slug: that folder.
 - Without one: the only folder whose `todo.md` says `Status: in-progress`, or else the only `open` one. If several match, list them and ask.
@@ -23,7 +23,7 @@ Set the status to `in-progress` when you start and `done` when every task is che
 
 ## Default: one task
 
-Pick the next unchecked task from `todo.md`. If there is no task folder for this work, create one first. Then:
+Pick the next unchecked task from `todo.md`. Then:
 
 1. Read the task's acceptance criteria
 2. Load relevant context (existing code, patterns, types)

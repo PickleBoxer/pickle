@@ -20,7 +20,7 @@ Decompose work into small, verifiable tasks with explicit acceptance criteria. G
 - You need to communicate scope to a human
 - The implementation order isn't obvious
 
-**When NOT to use:** Single-file changes with obvious scope, or when the spec already contains well-defined tasks.
+**When NOT to use:** Single-file changes with obvious scope, or when the spec already contains well-defined tasks. Skip the planning process then, but still record the tasks in the task folder (see Output Files).
 
 ## The Planning Process
 
@@ -146,12 +146,12 @@ If a task is L or larger, it should be broken into smaller tasks. An agent perfo
 
 ## Output Files
 
-Each piece of work has its own task folder, `.agents/tasks/<slug>/` in the main checkout, kept out of git. Before writing, follow `references/shared/task-folder.md`: how to find or create the folder, the slug, the `Status:` and `Source:` lines, and where research and inputs go.
+Each piece of work has its own task folder, `.agents/tasks/<slug>/`, kept out of git. `references/shared/task-folder.md` has the layout, the slug and the `Status:` and `Source:` lines.
 
 - **Task list:** record every task and checkpoint in the folder's `todo.md`, always, in the Step 4 structure.
 - **Plan document:** save design decisions, risks and open questions to the folder's `plan.md`. Skip it when there is one task and nothing to decide.
 
-**Never overwrite an incomplete plan.** Run `ls` on `.agents/tasks/` first:
+**Never overwrite an incomplete plan.** List `.agents/tasks/` first:
 
 - Same work being replanned (the user asked to revise or extend this plan) → update its files in place.
 - Different work → a new folder. Leave the other folders alone: their unchecked tasks may be mid-build in another session.

@@ -1,20 +1,10 @@
 # Task folder
 
-Every piece of work that changes code has one folder, whatever its size: `.agents/tasks/<slug>/` in the repo's main checkout. The folders are the local issue tracker. They are always there, kept out of git, and an external tracker (Linear, GitHub, GitLab, Jira) only adds a link. The spec is not in here: it stays committed as `SPEC.md` or `SPEC-<change>.md`.
+Work that changes code keeps its tasks in one folder, whatever its size: `.agents/tasks/<slug>/` at the repo root. The folders are the local issue tracker. They are always there, kept out of git, and an external tracker (Linear, GitHub, GitLab, Jira) only adds a link. The spec is not in here: it stays committed as `SPEC.md` or `SPEC-<change>.md`.
 
-## Find or create
+## Which folder
 
-Every worktree uses the main checkout's folder, because files outside git don't reach other worktrees:
-
-```bash
-root=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
-mkdir -p "$root/.agents/tasks"
-git -C "$root" check-ignore -q .agents/tasks/x ||
-  printf '\n/.agents/tasks/\n' >> "$(git -C "$root" rev-parse --path-format=absolute --git-path info/exclude)"
-ls "$root/.agents/tasks"
-```
-
-Outside a git repo, use the project root and skip the exclude. Exclude only `/.agents/tasks/`: the rest of `.agents/` can hold committed files, such as skills. Search tools skip ignored files, so find existing work with `ls`, not a search.
+Keep the folders out of git with a `/.agents/tasks/` line in `.git/info/exclude`. Exclude only that path: the rest of `.agents/` can hold committed files, such as skills. Search tools skip ignored files, so list the directory to find existing work.
 
 - **Same work:** update its folder in place.
 - **Different work:** make a new folder. Never overwrite, rename or delete another folder: it may be mid-build in another session.
