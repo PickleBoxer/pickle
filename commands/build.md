@@ -18,6 +18,7 @@ Tasks live in `.agents/tasks/<slug>/`, as `${CLAUDE_PLUGIN_ROOT}/references/task
 
 - With a slug: that folder.
 - Without one: the only folder whose `todo.md` says `Status: in-progress`, or else the only `open` one. If several match, list them and ask.
+- No match in a linked worktree: look in the main checkout, as the reference describes.
 
 Set the status to `in-progress` when you start and `done` when every task is checked off. The folder is kept out of git, so never stage it.
 

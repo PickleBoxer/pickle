@@ -8,6 +8,7 @@ Keep the folders out of git with a `.agents/tasks/.gitignore` that holds one lin
 
 - **Same work:** update its folder in place.
 - **Different work:** make a new folder. Never overwrite, rename or delete another folder: it may be mid-build in another session.
+- **Planned in the main checkout:** in a linked worktree with no folder for this work, move it over from the main checkout (first path in `git worktree list`). If it is `in-progress`, ask first.
 - **Older layout:** when `tasks/` or `.scratch/<slug>/` holds unfinished work, offer to move it into a task folder. Move it only on a yes.
 
 Slug: the tracker key plus title, kebab-case (`eng-123-order-export`), or a short name.
