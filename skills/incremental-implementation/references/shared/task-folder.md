@@ -41,6 +41,7 @@ Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
 - Not done: exports made before the fix keep the old totals
 ```
 
+- **Before you end a turn that changed code, update `todo.md`:** tick finished tasks, add new decisions and assumptions under `## Notes`, and set `Status:`.
 - **Status:** `open` (not started, the backlog), `in-progress` or `done`. Set it when work starts and when it ends.
 - **Source:** the external issue, when there is one. Leave the line out otherwise.
 - **Notes:** the last section, when there is something a reviewer or the next session must know: a decision made while building, an assumption nobody confirmed, work left out. One line each, starting `Decision:`, `Assumption:` or `Not done:`, without a checkbox. Correct or remove a line when it stops being true. Decisions made while planning go in `plan.md`.
