@@ -44,10 +44,9 @@ If you doubt every keystroke, you ship nothing. The skill applies only to non-tr
 
 ## Loading Constraints
 
-This skill is designed for the **main-session orchestrator**, where Step 3 (DOUBT, detailed below) can spawn a fresh-context reviewer.
+Step 3 (DOUBT, detailed below) needs the Agent tool to start a fresh-context reviewer. Inside a subagent, start the reviewer the same way when the Agent tool is available.
 
-- **Do NOT add this skill to a persona's `skills:` frontmatter.** A persona that follows Step 3 would spawn another persona — the orchestration anti-pattern explicitly forbidden by `references/shared/orchestration-patterns.md` ("personas do not invoke other personas").
-- **If you find yourself applying this skill from inside a subagent context** (where Claude Code prevents nested subagent spawn): the preferred path is to surface to the user that doubt-driven cannot run nested and let the main session handle it. As a last resort only, a degraded self-questioning fallback exists — rewrite ARTIFACT + CONTRACT as a fresh self-prompt with a hard mental separator from your prior reasoning, and walk Steps 1–5. This is **not fresh-context review** (you carry your own context with you), so flag the result as degraded and prefer escalation whenever the user is reachable.
+When it isn't (for example, at the nesting limit), tell the user or the calling agent that the main session has to run the review. As a last resort, use a degraded self-questioning fallback: rewrite ARTIFACT + CONTRACT as a fresh self-prompt, set your prior reasoning aside, and walk Steps 1 to 5. This is **not fresh-context review** (you carry your own context with you), so flag the result as degraded.
 
 ## The Process
 
@@ -232,7 +231,7 @@ If 3 cycles is "obviously insufficient" because the artifact is large: the artif
 - **`test-driven-development`**: TDD's RED step is doubt made concrete — a failing test is a disproof attempt. When TDD applies, that failing test *is* the doubt step for behavioral claims.
 - **`debugging-and-error-recovery`**: when the reviewer surfaces a real failure mode, drop into the **debugging-and-error-recovery** skill (Skill tool, `pickle:debugging-and-error-recovery`) to localize and fix.
 - **`how`** and **`why`**: in code you don't fully understand, learn how it works with the **how** skill (Skill tool, `pickle:how`) and why it is shaped that way with the **why** skill (Skill tool, `pickle:why`) before you doubt a decision in it.
-- **Repo orchestration rules** (`references/shared/orchestration-patterns.md`): this skill orchestrates from the main session. A persona calling another persona is anti-pattern B — see Loading Constraints above.
+- **Repo orchestration rules** (`references/shared/orchestration-patterns.md`): how to brief a reviewer, and the nesting limits.
 
 ## Verification
 

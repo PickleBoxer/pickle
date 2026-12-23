@@ -155,7 +155,7 @@ for (const issue of issues) {
   const branch = `agent/issue-${issue.number}`;
   try {
     await run({
-      agent: claudeCode("claude-opus-5-5"),
+      agent: claudeCode("claude-opus-5-6"),
       sandbox: seatbelt(),
       branchStrategy: { type: "branch", branch },
       prompt: `Fix issue #${issue.number}: ${issue.title}\n\n${issue.body}\n\nFollow .sandcastle/prompt.md.`,

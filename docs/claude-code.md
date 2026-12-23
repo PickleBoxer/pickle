@@ -48,9 +48,9 @@ What pickle uses, and the points that matter when choosing one.
 |---|---|---|---|
 | Skill | `skills/<name>/SKILL.md` | description, unless `disable-model-invocation` | `pickle-mode`, the vendored skills |
 | Command | `commands/*.md` | description. Older format, the docs prefer skills | the 10 vendored commands |
-| Agent | `agents/*.md` | description | the 5 vendored agents |
+| Agent | `agents/*.md` | description | the 5 vendored agents and `comment-sicko` |
 | Hook | `hooks/hooks.json` | 0 | no |
-| Mod | `hooks/hooks.json` `modules` | 0 | no |
+| Mod | `hooks/hooks.json` `modules` | 0 | yes, see Mods |
 | MCP server | plugin root `.mcp.json` or `plugin.json` `mcpServers` | tool names, schemas deferred | no |
 | Evals | `evals/` or `experimental.evals` | 0 | yes |
 | Plugin `settings.json` | plugin root | 0. Only `agent` and `subagentStatusLine` take effect | no |

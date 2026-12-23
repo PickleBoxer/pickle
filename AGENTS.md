@@ -53,7 +53,7 @@ UPSTREAM.md                   upstream source and version per pickle file
 
 ## Working rules
 
-- Never run `git commit`, `git push`, `gh repo create` or any other publishing command. Hand the user the command and a commit message.
+- Commit only when the user's work mode or an explicit request allows it. Otherwise hand over the commit message. Never run `git push`, `gh repo create` or any other publishing command: hand the user the command.
 - Commit messages: Conventional Commits, `type(scope): title`. Scope mandatory, imperative, lowercase, no period, about 50 chars. Body as `-` bullets when it makes more than one point. No AI attribution, no emojis.
 - GitHub: run `gh auth switch -u PickleBoxer` before any `gh` call. The SSH remote uses the host alias `github-PickleBoxer.com`.
 - Never run an eval without asking first.
@@ -68,7 +68,7 @@ UPSTREAM.md                   upstream source and version per pickle file
 claude plugin validate . --strict
 bash scripts/check-refs.sh
 claude plugin test .
-claude --plugin-dir ~/dev/code/pickle
+claude --plugin-dir .
 ```
 
 `check-refs.sh` fails when a skill or agent mention does not resolve, a skill uses `${CLAUDE_PLUGIN_ROOT}` or a `references/shared/` copy differs from `references/` (it runs `sync-shared-references.sh --check`), a called skill is user-only, a skill has unknown frontmatter (`--strict` does not check it), `pickle-mode` names a skill without the call form, or `UPSTREAM.md` disagrees with the files (rows, grafted headings, and vendored Notes against `vendor/agent-skills`). `claude plugin test .` runs the mod's tests in `tests/`. To type-check the mod, load pickle once with `--plugin-dir` so the engine writes `.claude-plugin/types/`, then run `tsc -p .`.

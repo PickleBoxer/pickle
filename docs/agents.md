@@ -20,7 +20,7 @@ Three layers, each with a distinct job:
 | **Persona** | A role with a perspective and an output format | `code-reviewer` | The *who* — adopts a viewpoint, produces a report |
 | **Command** | A user-facing entry point | `/pickle:review`, `/pickle:ship` | The *when* — composes personas and skills |
 
-The user (or a slash command) is the orchestrator. **Personas do not call other personas.** Skills are mandatory hops inside a persona's workflow.
+The user (or a slash command) is the orchestrator. A persona may start a subagent when a separate piece of its work is worth the extra cost. Claude Code allows up to three layers by default. Skills are mandatory hops inside a persona's workflow.
 
 ## When to use each
 
@@ -102,9 +102,8 @@ Why this fails:
 ## Rules for personas
 
 1. A persona is a single role with a single output format. If you find yourself adding a second role, create a second persona.
-2. **Personas do not invoke other personas.** Composition is the job of slash commands or the user. On Claude Code this is also a hard platform constraint — *"subagents cannot spawn other subagents"* — so the rule is enforced for you.
-3. A persona may invoke skills (the *how*).
-4. Every persona file ends with a "Composition" block stating where it fits.
+2. A persona may invoke skills (the *how*).
+3. Every persona file ends with a "Composition" block stating where it fits.
 
 ## Claude Code interop
 
@@ -121,6 +120,6 @@ Plugin agents do not support `hooks`, `mcpServers`, or `permissionMode` frontmat
 
 1. Create `agents/<role>.md` with the same frontmatter format used by existing personas.
 2. Define the role, scope, output format, and rules.
-3. Add a **Composition** block at the bottom (Invoke directly when / Invoke via / Do not invoke from another persona).
+3. Add a **Composition** block at the bottom (Invoke directly when / Invoke via).
 4. Add the persona to the table at the top of this file.
 5. If the persona enables a new orchestration pattern, document it in `references/orchestration-patterns.md` rather than inventing the pattern in the persona file itself.

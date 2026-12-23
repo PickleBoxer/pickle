@@ -21,7 +21,6 @@ In Claude Code, each call passes `subagent_type` matching the persona's `name` f
 In other harnesses without an Agent tool, invoke each persona's system prompt sequentially and treat their outputs as if returned in parallel — the merge phase still works.
 
 Constraints (from Claude Code's subagent model):
-- Subagents cannot spawn other subagents — do not let one persona delegate to another.
 - Each subagent gets its own context window and returns only its report to this main session.
 - If you need teammates that talk to each other instead of just reporting back, use Claude Code Agent Teams and reference these personas as teammate types (see `${CLAUDE_PLUGIN_ROOT}/references/orchestration-patterns.md`).
 
@@ -71,7 +70,7 @@ Produce a single output:
 ## Rules
 
 1. The three Phase A personas run in parallel — never sequentially.
-2. Personas do not call each other. The main agent merges in Phase B.
+2. The three reviewers already run side by side, so they don't start each other. The main agent merges in Phase B.
 3. The rollback plan is mandatory before any GO decision.
 4. If any persona returns a Critical finding, the default verdict is NO-GO unless the user explicitly accepts the risk.
 5. **Skip the fan-out only if all of the following are true:** the change touches 2 files or fewer, the diff is under 50 lines, and it does not touch auth, payments, data access, or config/env. Otherwise, default to fan-out. `/pickle:ship` is designed for production-bound changes — when the blast radius is non-trivial, run the parallel review even if the diff looks small.

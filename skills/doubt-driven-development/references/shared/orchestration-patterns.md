@@ -2,7 +2,7 @@
 
 Reference catalog of agent orchestration patterns this repo endorses, plus anti-patterns to avoid. Read this before adding a new slash command that coordinates multiple personas, or before introducing a new persona that "wraps" existing ones.
 
-The governing rule: **the user (or a slash command) is the orchestrator. Personas do not invoke other personas.** Skills are mandatory hops inside a persona's workflow.
+The governing rule: **the user (or a slash command) is the orchestrator.** A persona may start a subagent when a separate piece of its work is worth the extra cost. Claude Code allows up to three layers by default. Skills are mandatory hops inside a persona's workflow.
 
 ---
 
@@ -110,7 +110,7 @@ main agent → research sub-agent (reads 50 files) → digest → main agent con
 
 **Cost:** one isolated sub-agent context. Worth it any time the alternative is loading hundreds of files into the main context.
 
-**On Claude Code, use the built-in `Explore` subagent** rather than defining a custom research persona. `Explore` runs on Haiku, is denied write/edit tools, and is purpose-built for this pattern. Define a custom research subagent only when `Explore` doesn't fit (e.g. you need a domain-specific system prompt the model wouldn't infer).
+**On Claude Code, use the built-in `Explore` subagent** rather than defining a custom research persona. `Explore` runs on the parent conversation's model by default, is denied write/edit tools, and is purpose-built for this pattern. Define a custom research subagent only when `Explore` doesn't fit (e.g. you need a domain-specific system prompt the model wouldn't infer).
 
 ---
 
@@ -138,14 +138,10 @@ Claude Code has two parallelism primitives. Pattern 3 (parallel fan-out with mer
 
 One subtlety: the `skills` and `mcpServers` frontmatter fields in a persona are honored when it runs as a subagent but **ignored when it runs as a teammate** — teammates load skills and MCP servers from your project and user settings, the same as a regular session. If a persona depends on a specific skill or MCP server being loaded, configure it at the session level so it's available in both modes.
 
-### Platform-enforced rules
+### Nesting limits
 
-Two rules in this catalog aren't just convention — Claude Code enforces them:
-
-- **"Subagents cannot spawn other subagents"** (verbatim from the docs). Anti-pattern B (persona-calls-persona) and Anti-pattern D (deep persona trees) cannot exist on Claude Code by construction.
-- **"No nested teams"** — teammates cannot spawn their own teams. Same anti-patterns blocked at the team level.
-
-This means you can adopt the patterns in this catalog without worrying about contributors accidentally building the anti-patterns. They'll just fail to load.
+- **Subagents** can start subagents of their own, up to three layers below the main conversation by default. `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` changes the limit. To stop a persona from starting any, leave `Agent` out of its `tools`.
+- **Teammates** cannot spawn their own teams.
 
 ### Built-in subagents to know about
 
@@ -323,21 +319,7 @@ A persona whose job is to decide which other persona to call.
 
 ---
 
-### B. Persona that calls another persona
-
-A `code-reviewer` that internally invokes `security-auditor` when it sees auth code.
-
-**Why it fails:**
-- Personas were designed to produce a single perspective; chaining them defeats that
-- The summary the calling persona passes loses context the called persona needs
-- Failure modes multiply (which persona's output format wins? whose rules apply?)
-- Hides cost from the user
-
-**What to do instead:** have the calling persona *recommend* a follow-up audit in its report. The user or a slash command runs the second pass.
-
----
-
-### C. Sequential orchestrator that paraphrases
+### B. Sequential orchestrator that paraphrases
 
 An agent that calls `/pickle:spec`, then `/pickle:plan`, then `/pickle:build`, etc. on the user's behalf.
 
@@ -348,19 +330,6 @@ An agent that calls `/pickle:spec`, then `/pickle:plan`, then `/pickle:build`, e
 - Removes user agency at exactly the points where judgment matters most
 
 **What to do instead:** keep the user as the orchestrator. Document the recommended sequence in `README.md` and let users invoke it.
-
----
-
-### D. Deep persona trees
-
-`/pickle:ship` calls a `pre-ship-coordinator` that calls a `quality-coordinator` that calls `code-reviewer`.
-
-**Why it fails:**
-- Each layer adds latency and tokens with no decision value
-- Debugging becomes a multi-level investigation
-- The leaf personas lose context to multiple summarization steps
-
-**What to do instead:** keep the orchestration depth at most 1 (slash command → personas). The merge happens in the main agent.
 
 ---
 
