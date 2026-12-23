@@ -25,7 +25,7 @@ Read whatever exists; don't assume:
 - `git remote -v`: GitHub, GitLab (`gitlab.com` or a self-hosted host), another host, or no remote?
 - `CLAUDE.md` (root or `.claude/`) and `AGENTS.md` at the root: which exist, does one only import the other (`@AGENTS.md`), and is there already an `## Agent skills` section? Note any generated block: Laravel Boost rewrites everything inside `<laravel-boost-guidelines>`.
 - `docs/agents/`: does this skill's earlier output exist?
-- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the root, and the older `CONTEXT.md` and `CONTEXT-MAP.md`. If an older file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`
+- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the root, and the older `CONTEXT.md` and `CONTEXT-MAP.md`. If an older file exists and is a glossary of domain terms (not, say, an agent context file that `CLAUDE.md` links to), offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`
 - ADR folders: `docs/adr/`, `docs/decisions/`, an `.adr-dir` file, any `src/*/docs/adr/`
 - `tasks/`, `.scratch/` or an older `docs/work/`: plans or local issues already in use
 - Lockfiles (`composer.lock`, `package-lock.json` and so on): the main frameworks and their installed versions
