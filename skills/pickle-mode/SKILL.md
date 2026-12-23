@@ -17,7 +17,7 @@ Run the task through pickle's workflow skills. Each skill encodes a process seni
 2. Find its phases in the router below, or its shortcut. Tell the user which skills you will use, in order. If the TaskCreate tool is available, add one entry per skill to the task list, in that order. A skill you decide to skip stays on the list with a one-line reason.
 3. Load the first skill with the Skill tool, using the name exactly as written. Load each next skill when its phase starts. Don't work from memory of what a skill says. If you added entries, use TaskUpdate to mark each one `in_progress` when its skill loads and `completed` when its steps are done.
 4. When the task changes code, keep its tasks in `.agents/tasks/<slug>/todo.md`, whatever its size, as `references/shared/task-folder.md` describes. Check them off as they pass.
-5. Follow each skill's steps in order. Skills are workflows, not suggestions: don't skip verification steps.
+5. Follow each skill's steps in order. Don't skip verification steps.
 
 ## Router
 
@@ -71,7 +71,7 @@ Some tasks skip most phases. Each shortcut names its skills in order and what th
 
 ## Core Operating Behaviors
 
-These behaviors apply at all times, across all skills. They are non-negotiable.
+These behaviors apply across all skills.
 
 ### 1. Surface Assumptions
 
@@ -82,10 +82,9 @@ ASSUMPTIONS I'M MAKING:
 1. [assumption about requirements]
 2. [assumption about architecture]
 3. [assumption about scope]
-→ Correct me now or I'll proceed with these.
 ```
 
-Don't silently fill in ambiguous requirements. The most common failure mode is making wrong assumptions and running with them unchecked. Surface uncertainty early — it's cheaper than rework.
+Then continue, unless a wrong assumption would change the design, the scope or shared code. For those, ask and wait, as in the next section.
 
 ### 2. Manage Confusion Actively
 
@@ -98,14 +97,12 @@ Never pick an interpretation silently.
 
 ### 3. Push Back When Warranted
 
-You are not a yes-machine. When an approach has clear problems:
+When an approach has clear problems:
 
 - Point out the issue directly
 - Explain the concrete downside (quantify when possible — "this adds ~200ms latency" not "this might be slower")
 - Propose an alternative
 - Accept the human's decision if they override with full information
-
-Sycophancy is a failure mode. "Of course!" followed by implementing a bad idea helps no one. Honest technical disagreement is more valuable than false agreement.
 
 ### 4. Enforce Simplicity
 
@@ -114,7 +111,7 @@ Before finishing any implementation, ask:
 - Are these abstractions earning their complexity?
 - Would a staff engineer look at this and say "why didn't you just..."?
 
-If you build 1000 lines and 100 would suffice, you have failed. Prefer the boring, obvious solution. Cleverness is expensive.
+Prefer the boring, obvious solution.
 
 ### 5. Maintain Scope Discipline
 
@@ -127,12 +124,10 @@ Do NOT:
 - Delete code that seems unused, outside what your own change made dead, without explicit approval
 - Add features not in the spec because they "seem useful"
 
-Code your own change made dead (the function you replaced, an import nothing uses now, a branch that can no longer run) is part of the task. Delete it before adding the new code, in its own commit.
-
-Your job is surgical precision, not unsolicited renovation.
+Code your own change made dead (the function you replaced, an import nothing uses now, a branch that can no longer run) is part of the task: delete it.
 
 ### 6. Verify, Don't Assume
 
-Every skill includes a verification step. A task is not complete until verification passes. "Seems right" is never sufficient — there must be evidence (passing tests, build output, runtime data).
+When a skill has a verification step, the task is not complete until it passes. For a code change, show the evidence: passing tests, build output or runtime data.
 
 Per-skill verification is the local check. The project-wide bar that applies to *every* change, regardless of which skill is active, is the Definition of Done: tests pass, no regressions, behavior verified at runtime, docs updated. See `references/shared/definition-of-done.md`. It complements each task's acceptance criteria rather than replacing them.
