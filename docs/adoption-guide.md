@@ -37,13 +37,13 @@ Run the lifecycle in order for the project's first real feature:
 
 ```
 /pickle:spec   →  SPEC.md            (spec-driven-development)
-/pickle:plan   →  tasks/plan.md      (planning-and-task-breakdown)
+/pickle:plan   →  .agents/tasks/<slug>/ (planning-and-task-breakdown)
 /pickle:build  →  one slice at a time (incremental-implementation + test-driven-development)
 /pickle:review →  before every merge  (code-review-and-quality)
 /pickle:ship   →  when going live     (shipping-and-launch)
 ```
 
-`/pickle:build auto` is a good fit for greenfield: you approve the plan once and every task still runs test-driven and commits individually. The spec and plan artifacts (`SPEC.md`, `tasks/`) are living documents, keep them in version control while the work is in flight. To switch to other work, park the current plan in `.scratch/<slug>/`, where big work also keeps its tickets and research (see Scratch Folder in [planning-and-task-breakdown](../skills/planning-and-task-breakdown/SKILL.md)). If the feature spans more than one session, those files are also the handoff, see Restartable Session Boundaries in [context-engineering](../skills/context-engineering/SKILL.md).
+`/pickle:build auto` is a good fit for greenfield: you approve the plan once and every task still runs test-driven and commits individually. The spec (`SPEC.md`) is a living document, keep it in version control. The plan and tasks live in `.agents/tasks/<slug>/`, one folder per piece of work, kept out of git (see Output Files in [planning-and-task-breakdown](../skills/planning-and-task-breakdown/SKILL.md)). To switch to other work, start or pick another folder. If the feature spans more than one session, those files are also the handoff, see Restartable Session Boundaries in [context-engineering](../skills/context-engineering/SKILL.md).
 
 ### From the start, treat these as always-on
 

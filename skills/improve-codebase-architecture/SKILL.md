@@ -16,7 +16,7 @@ Direction from the user: $ARGUMENTS
 
 ## Rules
 
-- **No code changes.** The run produces a conversation and one HTML report in `docs/agents/reports/`. `GLOSSARY.md` and ADR edits happen only in step 4, through their skills.
+- **No code changes.** The run produces a conversation and one HTML report in `docs/agents/reports/`. `GLOSSARY.md` and ADR edits happen only in step 4, through their skills, and task folders only when the user says yes at the end.
 - **Stop after the report.** Ask which candidate to explore and wait. Propose no interfaces before the user picks one.
 - **"report only"** in the direction: end after step 3 with the report path and a one-line summary per candidate. Ask nothing.
 
@@ -89,4 +89,4 @@ Grilling is done when no decision is left open and the user confirms the shared 
 
 ## 5. Hand off
 
-The output is a decision, not a diff. Take one candidate per session: carry the decision forward, not the report. Suggest the next step: a spec with the **spec-driven-development** skill (Skill tool, `pickle:spec-driven-development`), then tasks with the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`). The other candidates can become issues for later, in the tracker `docs/agents/issue-tracker.md` names.
+The output is a decision, not a diff. Take one candidate per session: carry the decision forward, not the report. Suggest the next step: a spec with the **spec-driven-development** skill (Skill tool, `pickle:spec-driven-development`), then tasks with the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`). Offer to save the other candidates for later, each as `.agents/tasks/<slug>/todo.md` with `Status: open`, kept out of git through `.git/info/exclude`.

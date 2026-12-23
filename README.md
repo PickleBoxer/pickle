@@ -39,7 +39,7 @@ These sit beside the workflow skills: pickle-mode routes to some of them, workfl
 | `sharpen` | user-only | Rewrites a task prompt to be deeper, not bigger, and hands it back without doing the task | `/pickle:sharpen`, with the prompt |
 | `reframe` | user-only | For when you can't name what you're building: gives 8 to 12 expert terms ranked by how much they'd change the build, each with a checked link, borrows terms from neighboring fields, then rewrites your description with them | `/pickle:reframe`, with your description |
 | `in-your-own-words` | user-only | Restates your goal and the problem behind it in plain words, changes nothing and asks if it got it right, so a misreading costs one message | `/pickle:in-your-own-words`, with the ask, thread or report |
-| `setup` | user-only | Records where your issues and domain docs live, in `docs/agents/` | `/pickle:setup`, once per repo |
+| `setup` | user-only | Records your issue tracker and domain docs in `docs/agents/`: the local task folders, plus Linear, GitHub, GitLab or Jira beside them if you want | `/pickle:setup`, once per repo |
 | `reflect` | user-only | Reviews a finished session and proposes fixes, checks and scripts first, then skill edits and pointers. Applies only the rows you approve | `/pickle:reflect`, with a session ID, a `.jsonl` path or `last N` |
 | `handoff` | user-only | Writes the session into a handoff document for another repo, tool or person: goal, state, decisions, check results and open questions, with each claim marked verified or assumed. To continue or copy a session in Claude Code, use the native `/compact`, `/branch` or `/fork` instead | `/pickle:handoff`, with what the next session is for and an optional path |
 | `improve-codebase-architecture` | user-only | Scans for shallow modules worth deepening, writes an offline HTML report to `docs/agents/reports/` and grills you through the one you pick | `/pickle:improve-codebase-architecture`, or as a weekly [scheduled report](#scheduled-reports) |
@@ -83,6 +83,12 @@ Each run opens a session under **Scheduled** in the sidebar, with the report pat
 | Audit accessibility | `/pickle:a11y` |
 | Simplify code | `/pickle:code-simplify` |
 | Ship | `/pickle:ship` |
+
+### Where tasks live
+
+Every code change you run through `/pickle:pickle-mode`, `/pickle:plan` or `/pickle:build` keeps its tasks in `.agents/tasks/<slug>/`, whatever its size: a `todo.md`, plus a `plan.md` when there is something to decide. The folders are your local issue tracker. They stay out of git through `.git/info/exclude`, so they exist only on your machine. The spec, `SPEC.md`, is committed.
+
+To use Linear, GitHub, GitLab or Jira as well, add it with `/pickle:setup`. Task folders then link to its issues, and pickle writes there only when you ask.
 
 ### In the app
 
