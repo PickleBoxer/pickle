@@ -3,7 +3,7 @@ name: git-workflow-and-versioning
 description: Structures git work: commits, branches, conflicts, pull requests and releases. Use when committing or writing a commit message, splitting a messy working tree into atomic commits, opening or reviewing a PR, or cutting a release with a version bump, tag and changelog, even when the diff is pasted inline and the message seems easy to write.
 metadata:
   upstream: agent-skills/skills/git-workflow-and-versioning
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Git Workflow and Versioning

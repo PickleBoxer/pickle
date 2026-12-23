@@ -3,7 +3,7 @@ name: constraint-driven-development
 description: Writes the project's quality bar to CONSTRAINTS.md, with default thresholds when the user has no number, and catches diffs that lower it (new suppressions, skipped or deleted tests, stripped assertions, stubs). Use for "set up constraints" or "define our standards", or when an agent silences checks to get to green.
 metadata:
   upstream: agent-skills/skills/constraint-driven-development
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Constraint-Driven Development
@@ -102,7 +102,7 @@ One file at the repo root. Any agent on any harness can read it, and a change to
 ```markdown
 # Constraints
 
-Last reviewed: 2026-08-08 by @addy
+Last reviewed: <YYYY-MM-DD> by @<owner>
 
 ## Floor (always enforced, no setup required)
 
@@ -140,7 +140,7 @@ number and no command in this column is an aspiration, not a constraint.
 
 | ID | Rule | Path | Reason | Owner | Expires |
 |----|------|------|--------|-------|---------|
-| W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @addy | 2026-11-01 |
+| W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @<owner> | <YYYY-MM-DD> |
 ```
 
 Then add one line to the instruction file: `CLAUDE.md` if it exists, or `AGENTS.md` when `CLAUDE.md` only imports it or when only `AGENTS.md` exists. Never create one when the other exists. The line: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
@@ -163,9 +163,9 @@ Picking a dimension means installing something. Don't leave the user with a numb
 | Security: dependencies | osv-scanner | `brew install osv-scanner` | `osv-scanner scan source -r .` | high or above |
 | Security: dependencies (PHP) | Composer 2.4+ | already there | `composer audit --locked` | high or above |
 | Performance: page | Lighthouse | `npm i -D lighthouse` | `lighthouse $URL --output=json --quiet` | LCP, CLS, performance score |
-| Performance: bundle | size-limit | `npm i -D size-limit` | `size-limit --json` | per-entry byte budget |
+| Performance: bundle | size-limit | `npm i -D size-limit @size-limit/preset-app` (a library: `@size-limit/preset-small-lib`) | `size-limit --json` | per-entry byte budget |
 | Accessibility | axe-core | `npm i -D @axe-core/cli` | `npm run check:a11y` (below) | zero critical or serious |
-| Architecture | dependency-cruiser | `npm i -D dependency-cruiser` | `depcruise src` | any violation |
+| Architecture | dependency-cruiser | `npm i -D dependency-cruiser`, then `npx depcruise --init oneshot` | `depcruise src` | any `error` rule; set `no-circular` to `error`, since the generated config only warns |
 | Architecture (PHP) | Pest arch tests | already in Pest | `vendor/bin/pest tests/ArchTest.php` | any violation |
 | Architecture (PHP, layers) | deptrac | `composer require --dev deptrac/deptrac` | `vendor/bin/deptrac analyse` | any violation |
 | Architecture (Python) | import-linter | `pip install import-linter` | `lint-imports` | any broken contract |

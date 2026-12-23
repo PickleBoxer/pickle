@@ -3,7 +3,7 @@ name: context-engineering
 description: Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project.
 metadata:
   upstream: agent-skills/skills/context-engineering
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Context Engineering

@@ -3,7 +3,7 @@ name: debugging-and-error-recovery
 description: Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked broke, behavior doesn't match expectations, or any unexpected error appears. Use when asked what broke or why code throws, even when the diff or stack trace is pasted inline and the cause looks obvious.
 metadata:
   upstream: agent-skills/skills/debugging-and-error-recovery
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Debugging and Error Recovery

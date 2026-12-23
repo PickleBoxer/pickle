@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: Builds production-quality, accessible, responsive UIs. Use when building or changing pages, components or layouts, meeting WCAG requirements, managing UI state, or when the output must not look AI-generated.
 metadata:
   upstream: agent-skills/skills/frontend-ui-engineering
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Frontend UI Engineering
@@ -308,6 +308,9 @@ function useToggleTask() {
     onError: (_err, _taskId, context) => {
       queryClient.setQueryData(['tasks'], context?.previous);
     },
+    // Refetch once it settles: onMutate cancelled any fetch in flight, and
+    // the server's copy, not the guess, is what the list should end up showing
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['tasks'] }),
   });
 }
 ```

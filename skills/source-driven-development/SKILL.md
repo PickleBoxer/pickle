@@ -3,7 +3,7 @@ name: source-driven-development
 description: Grounds implementation decisions in official documentation, with cited sources. Use when verifying an approach against the docs before building, or when building with a framework or library where correctness matters.
 metadata:
   upstream: agent-skills/skills/source-driven-development
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Source-Driven Development

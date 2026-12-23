@@ -3,7 +3,7 @@ name: code-review-and-quality
 description: Conducts multi-axis code review. Use before merging any change, and when asked to review a diff or pull request by you, another agent or a human, even when the diff is pasted inline and the review looks quick to do from reading it.
 metadata:
   upstream: agent-skills/skills/code-review-and-quality
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Code Review and Quality

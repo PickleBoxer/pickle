@@ -3,7 +3,7 @@ name: accessibility-engineering
 description: Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.
 metadata:
   upstream: agent-skills/skills/accessibility-engineering
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Accessibility Engineering

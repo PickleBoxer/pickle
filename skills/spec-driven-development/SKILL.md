@@ -3,7 +3,7 @@ name: spec-driven-development
 description: Writes a spec before code. Use when starting a project, feature or significant change with no spec, when drafting a PRD, when requirements are vague or ambiguous, when one requirement spans several capabilities that need a capability map first, or when scoping a V1 or writing a delta spec for a change to a shipped feature.
 metadata:
   upstream: agent-skills/skills/spec-driven-development
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # Spec-Driven Development
@@ -27,11 +27,11 @@ Write a structured specification before writing any code. The spec is the shared
 Spec-driven development has four phases, preceded by a scope check (Phase 0) that activates only when one request bundles several independently testable capabilities. Do not advance to the next phase until the current one is validated.
 
 ```
-SPECIFY ──→ PLAN ──→ TASKS ──→ IMPLEMENT
-   │          │        │          │
-   ▼          ▼        ▼          ▼
- Human      Human    Human      Human
- reviews    reviews  reviews    reviews
+SPECIFY ──→ PLAN + TASKS ──→ IMPLEMENT
+   │             │               │
+   ▼             ▼               ▼
+ Human         Human           Human
+ reviews       reviews         reviews
 ```
 
 ### Phase 0: Scope Check
@@ -196,6 +196,8 @@ With the validated spec, generate a technical implementation plan:
 > **Output convention:** Save the plan to `tasks/plan.md` and record the task list in the task list target defined by `planning-and-task-breakdown` (default `tasks/todo.md`; projects may designate an external tracker instead). Create `tasks/` if it does not exist. Downstream commands (`/pickle:build`, etc.) expect these defaults.
 
 The plan should be reviewable: the human should be able to read it and say "yes, that's the right approach" or "no, change X."
+
+Phases 2 and 3 share one review: present the plan and the task list together, and wait for approval before Phase 4.
 
 ### Phase 3: Tasks
 
