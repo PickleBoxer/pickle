@@ -3,7 +3,7 @@ name: ci-cd-and-automation
 description: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.
 metadata:
   upstream: agent-skills/skills/ci-cd-and-automation
-  upstream-version: 0.6.19
+  upstream-version: 0.6.21
 ---
 
 # CI/CD and Automation
@@ -288,6 +288,8 @@ Production secrets  → Stored in deployment platform / vault
 
 CI should never have production secrets. Use separate secrets for CI testing.
 
+A fresh worktree or CI checkout omits gitignored fixtures (`.env`, seed data, generated demo content). Provision them explicitly before the quality gate runs, or the gate validates a different environment than you think it does.
+
 ## Automation Beyond CI
 
 ### Dependabot / Renovate
@@ -369,7 +371,7 @@ jobs:
 
 | Rationalization | Reality |
 |---|---|
-| "CI is too slow" | Optimize the pipeline (see CI Optimization below), don't skip it. A 5-minute pipeline prevents hours of debugging. |
+| "CI is too slow" | Optimize the pipeline (see CI Optimization above), don't skip it. A 5-minute pipeline prevents hours of debugging. |
 | "This change is trivial, skip CI" | Trivial changes break builds. CI is fast for trivial changes anyway. |
 | "The test is flaky, just re-run" | Flaky tests mask real bugs and waste everyone's time. Fix the flakiness. |
 | "We'll add CI later" | Projects without CI accumulate broken states. Set it up on day one. |
