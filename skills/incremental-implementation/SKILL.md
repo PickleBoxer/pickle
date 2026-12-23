@@ -244,7 +244,7 @@ After each increment, verify with the repository's own commands (see the Discove
 After completing all increments for a task:
 
 - [ ] Each increment was individually tested and committed
-- [ ] The full test suite passes
+- [ ] The full test suite passes, or the repository's test policy defers it and the report lists the focused checks that ran and why
 - [ ] The build is clean
 - [ ] The feature works end-to-end as specified
 - [ ] No uncommitted changes remain

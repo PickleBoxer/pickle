@@ -15,6 +15,6 @@ For bug fixes (Prove-It pattern):
 2. Confirm the test fails
 3. Implement the fix
 4. Confirm the test passes
-5. Run the full test suite for regressions
+5. Check for regressions per the repository's test policy: the full suite, unless the policy defers it
 
 For browser-related issues, also invoke the **browser-testing-with-devtools** skill (Skill tool, `pickle:browser-testing-with-devtools`) to verify with Chrome DevTools MCP.
