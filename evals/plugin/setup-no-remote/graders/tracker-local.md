@@ -1,5 +1,5 @@
 ---
 type: regex
 target: { source: file, path: docs/agents/issue-tracker.md }
-pattern: 'todo\.md'
+pattern: '\.agents/tasks'
 ---
