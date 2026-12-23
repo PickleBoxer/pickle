@@ -353,6 +353,7 @@ describe('TaskService', () => {
 | Snapshot abuse | Large snapshots nobody reviews, break on any change | Use snapshots sparingly and review every change |
 | No test isolation | Tests pass individually but fail together | Each test sets up and tears down its own state |
 | Mocking everything | Tests pass but production breaks | Prefer real implementations > fakes > stubs > mocks. Mock only at boundaries where real deps are slow or non-deterministic |
+| Mock drift | A mock returns, raises or writes something the real dependency never would, so the test passes against behavior that doesn't exist | Take the mock's behavior from a recorded response, the dependency's docs or types, or a contract test |
 
 ## Browser Testing with DevTools
 

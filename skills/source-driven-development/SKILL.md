@@ -175,6 +175,7 @@ updates automatically."
 **Citation rules:**
 
 - Full URLs, not shortened
+- Only cite URLs you opened this session, never one from memory. Take an anchor from the page itself, don't guess it
 - Prefer deep links with anchors where possible (e.g. `/useActionState#usage` over `/useActionState`) — anchors survive doc restructuring better than top-level pages
 - Quote the relevant passage when it supports a non-obvious decision
 - Include browser/runtime support data when recommending platform features
