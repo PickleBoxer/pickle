@@ -119,7 +119,7 @@ On GitLab, end the Issue tracker summary with: "Write merge request (MR) descrip
 
 Leave out the Boundaries section when the user said no in Section D, and the Review section when they said no in Section E.
 
-Add `/.agents/tasks/` to `.git/info/exclude` if it isn't there.
+Create `.agents/tasks/.gitignore` with the single line `*` if it isn't there. It keeps the task folders, and itself, out of git.
 
 Then write the docs files from the templates. `docs/agents/issue-tracker.md` starts with the local template, always, followed by the section of each external tracker the user picked:
 

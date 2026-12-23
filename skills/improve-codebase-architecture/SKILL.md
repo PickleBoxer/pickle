@@ -89,4 +89,4 @@ Grilling is done when no decision is left open and the user confirms the shared 
 
 ## 5. Hand off
 
-The output is a decision, not a diff. Take one candidate per session: carry the decision forward, not the report. Suggest the next step: a spec with the **spec-driven-development** skill (Skill tool, `pickle:spec-driven-development`), then tasks with the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`). Offer to save the other candidates for later, each as `.agents/tasks/<slug>/todo.md` with `Status: open`, kept out of git through `.git/info/exclude`.
+The output is a decision, not a diff. Take one candidate per session: carry the decision forward, not the report. Suggest the next step: a spec with the **spec-driven-development** skill (Skill tool, `pickle:spec-driven-development`), then tasks with the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`). Offer to save the other candidates for later, each as `.agents/tasks/<slug>/todo.md` with `Status: open`, kept out of git by a `.agents/tasks/.gitignore` that holds `*`.

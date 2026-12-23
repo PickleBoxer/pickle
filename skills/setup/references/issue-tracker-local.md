@@ -13,7 +13,7 @@ Source: <external issue key and URL; leave the line out when there is none>
   - Verify: <command or manual check>
 ```
 
-Status is `open` (the backlog), `in-progress` or `done`. A `plan.md` beside it holds design decisions. The folders are kept out of git by a `/.agents/tasks/` line in `.git/info/exclude`, so list the directory to find them: search tools skip ignored files.
+Status is `open` (the backlog), `in-progress` or `done`. A `plan.md` beside it holds design decisions. The folders are kept out of git by `.agents/tasks/.gitignore`, which holds `*`, so list the directory to find them: search tools skip ignored files.
 
 An external tracker, when one is listed below, sits beside the local folders. Link its issue in `Source:` and keep the task breakdown local. Create, comment on or change an external issue only when the user asks.
 

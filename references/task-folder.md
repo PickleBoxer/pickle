@@ -4,7 +4,7 @@ Work that changes code keeps its tasks in one folder, whatever its size: `.agent
 
 ## Which folder
 
-Keep the folders out of git with a `/.agents/tasks/` line in `.git/info/exclude`. Exclude only that path: the rest of `.agents/` can hold committed files, such as skills. Search tools skip ignored files, so list the directory to find existing work.
+Keep the folders out of git with a `.agents/tasks/.gitignore` that holds one line, `*`. Create it with the first task folder if it isn't there. It ignores itself too, and the rest of `.agents/` can still hold committed files, such as skills. Search tools skip ignored files, so list the directory to find existing work.
 
 - **Same work:** update its folder in place.
 - **Different work:** make a new folder. Never overwrite, rename or delete another folder: it may be mid-build in another session.
