@@ -32,10 +32,17 @@ Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
 - [ ] Totals round half up
   - Acceptance: 10.005 exports as 10.01
   - Verify: `npm test -- order-export`
+
+## Notes
+
+- Decision: round each line, not the total, to match the invoice
+- Assumption: refunds use the same rounding
+- Not done: exports made before the fix keep the old totals
 ```
 
 - **Status:** `open` (not started, the backlog), `in-progress` or `done`. Set it when work starts and when it ends.
 - **Source:** the external issue, when there is one. Leave the line out otherwise.
+- **Notes:** the last section, when there is something a reviewer or the next session must know: a decision made while building, an assumption nobody confirmed, work left out. One line each, starting `Decision:`, `Assumption:` or `Not done:`, without a checkbox. Correct or remove a line when it stops being true. Decisions made while planning go in `plan.md`.
 
 ## External tracker
 

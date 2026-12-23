@@ -44,7 +44,7 @@ For each slice:
 4. **Commit** -- save your progress with a descriptive message (see `git-workflow-and-versioning` for atomic commit guidance)
 5. **Move to the next slice** — carry forward, don't restart
 
-Keep the slices as tasks in `.agents/tasks/<slug>/todo.md`, as `references/shared/task-folder.md` describes, and check each one off when it is verified.
+Keep the slices as tasks in `.agents/tasks/<slug>/todo.md`, as `references/shared/task-folder.md` describes, and check each one off when it is verified. Record decisions, unconfirmed assumptions and skipped work under its `## Notes` as they come up.
 
 ## Slicing Strategies
 
