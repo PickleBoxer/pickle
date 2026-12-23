@@ -33,9 +33,9 @@ The TDD cycle is universal; the commands are not. Before writing the first test,
 - **Checked-in wrappers** — prefer `./gradlew`, `./mvnw`, `make test`, or a repo script over globally installed tools
 - **Test framework and configuration** — and how it runs a single focused test vs the full suite
 - **Existing conventions** — where tests live, how files are named, what patterns neighboring tests follow
-- **Documented commands and test policy** — check repository instructions such as `AGENTS.md`, README, and CONTRIBUTING, along with CI workflows, for which checks run and when
+- **Documented commands and test policy** — check repository instructions such as `AGENTS.md`, README, and CONTRIBUTING, along with CI workflows and the user's own instructions, for which checks run and when
 
-Run the repository's focused-test command during the loop. Follow the repository's test policy for when to run the full suite, using its own test command. Run the full suite before completion when the policy leaves timing unspecified. If the full suite is deferred to CI or awaits an explicit request, report which focused checks ran and why the full suite was deferred. Never assume a default like `npm test` — a Gradle, Cargo, or pytest project has its own equivalent.
+Run the repository's focused-test command during the loop. Follow the repository's or user's test policy for when to run the full suite, using its own test command. Run the full suite before completion when the policy leaves timing unspecified. If the full suite is deferred to CI or awaits an explicit request, report which focused checks ran and why the full suite was deferred. Never assume a default like `npm test` — a Gradle, Cargo, or pytest project has its own equivalent.
 
 The examples below use TypeScript for illustration; the workflow is identical in any language once you've discovered the project's own tooling.
 
@@ -117,7 +117,7 @@ Bug report arrives
   Test PASSES (proving the fix works)
        │
        ▼
-  Check for regressions per the repository's test policy
+  Check for regressions per the repository's or user's test policy
 ```
 
 **Example:**

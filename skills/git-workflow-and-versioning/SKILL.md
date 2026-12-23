@@ -229,8 +229,8 @@ git diff --staged
 # 2. Ensure no secrets (lists matching file names only — any output means review them)
 git diff --staged -i -G'password|secret|api_key|token' --name-only
 
-# 3. Run tests
-npm test
+# 3. Run the tests for what changed (skip any check that already passed on this same code)
+npm test -- path/to/changed.test.ts
 
 # 4. Run linting
 npm run lint
@@ -353,7 +353,7 @@ For every commit:
 
 - [ ] Commit does one logical thing
 - [ ] Message explains the why, follows type conventions
-- [ ] Tests pass before committing
+- [ ] Tests for what changed pass on the code being committed
 - [ ] No secrets in the diff
 - [ ] No formatting-only changes mixed with behavior changes
 - [ ] `.gitignore` covers standard exclusions

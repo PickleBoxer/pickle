@@ -68,7 +68,7 @@ Create a rules file that persists across sessions. This is the highest-leverage 
 - Never commit .env files or secrets
 - Never add dependencies without checking bundle size impact
 - Ask before modifying database schema
-- Always run tests before committing
+- Run the tests for what you changed, once, before committing
 
 ## Patterns
 [One short example of a well-written component in your style]

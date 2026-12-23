@@ -178,7 +178,7 @@ After fixing, verify the complete scenario with the repository's own commands (n
 # Run the specific test
 npm test -- --grep "specific test"
 
-# Run the full test suite (check for regressions), unless the repository's test policy defers it
+# Run the full test suite (check for regressions), unless the repository's or user's test policy defers it
 npm test
 
 # Build the project (check for type/compilation errors)

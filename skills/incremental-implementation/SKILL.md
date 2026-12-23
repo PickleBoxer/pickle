@@ -186,7 +186,7 @@ Each increment should be independently revertable:
 
 - Additive changes (new files, new functions) are easy to revert
 - Modifications to existing code should be minimal and focused
-- Database migrations should have corresponding rollback migrations
+- Database migrations need a rollback path: a rollback migration, or a new forward migration where the project only migrates forward
 - Avoid deleting something in one commit and replacing it in the same commit — separate them
 
 ## Working with Agents
@@ -248,7 +248,7 @@ After each increment, verify with the repository's own commands (see the Discove
 After completing all increments for a task:
 
 - [ ] Each increment was individually tested and committed
-- [ ] The full test suite passes, or the repository's test policy defers it and the report lists the focused checks that ran and why
+- [ ] The full test suite passes, or the repository's or user's test policy defers it and the report lists the focused checks that ran and why
 - [ ] The build is clean
 - [ ] The feature works end-to-end as specified
 - [ ] No uncommitted changes remain

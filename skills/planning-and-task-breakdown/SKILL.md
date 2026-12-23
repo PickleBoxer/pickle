@@ -120,7 +120,7 @@ Add explicit checkpoints to the task list:
 
 ```markdown
 ## Checkpoint: After Tasks 1-3
-- [ ] All tests pass
+- [ ] Tests for the completed tasks pass
 - [ ] Application builds without errors
 - [ ] Core user flow works end-to-end
 - [ ] Review with human before proceeding

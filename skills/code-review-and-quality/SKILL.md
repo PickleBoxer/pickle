@@ -267,17 +267,19 @@ When other reviewers report back (the `/pickle:ship` agents, a fresh-context rev
 After any refactoring or implementation change, check for orphaned code:
 
 1. Identify code that is now unreachable or unused
-2. List it explicitly
-3. **Ask before deleting:** "Should I remove these now-unused elements: [list]?"
+2. **Delete what your own change made dead.** It is part of the task
+3. **Ask before deleting anything else that looks unused:** "Should I remove these unused elements: [list]?"
 
-Don't leave dead code lying around — it confuses future readers and agents. But don't silently delete things you're not sure about. When in doubt, ask.
+When you review someone else's change, only report dead code. Don't delete it.
 
 ```
 DEAD CODE IDENTIFIED:
+Removed (this change made it dead):
 - formatLegacyDate() in src/utils/date.ts — replaced by formatDate()
 - OldTaskCard component in src/components/ — replaced by TaskCard
+Not from this change:
 - LEGACY_API_URL constant in src/config.ts — no remaining references
-→ Safe to remove these?
+→ Safe to remove LEGACY_API_URL?
 ```
 
 ## Review Speed

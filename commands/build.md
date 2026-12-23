@@ -29,7 +29,7 @@ Pick the next unchecked task from `todo.md`. Then:
 2. Load relevant context (existing code, patterns, types)
 3. Write a failing test for the expected behavior (RED)
 4. Implement the minimum code to pass the test (GREEN)
-5. Check for regressions per the repository's test policy: the full suite, unless the policy defers it
+5. Check for regressions per the repository's or user's test policy: the full suite, unless the policy defers it
 6. Run the build to verify compilation
 7. Commit with a descriptive message
 8. Check the task off in `todo.md` and stop

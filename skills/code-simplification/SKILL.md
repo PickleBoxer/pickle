@@ -163,12 +163,12 @@ To decide whether a wrapper or module earns its keep, apply the deletion test fr
 
 ### Step 3: Apply Changes Incrementally
 
-Make one simplification at a time. Run tests after each change. **Submit refactoring changes separately from feature or bug fix changes.** A PR that refactors and adds a feature is two PRs — split them.
+Make one simplification at a time. Run the tests that cover the change after each one, then the full suite once at the end, unless the repository's or user's test policy defers it. **Submit refactoring changes separately from feature or bug fix changes.** A PR that refactors and adds a feature is two PRs — split them.
 
 ```
 FOR EACH SIMPLIFICATION:
 1. Make the change
-2. Run the test suite
+2. Run the tests that cover it
 3. If tests pass → commit (or continue to next simplification)
 4. If tests fail → revert and reconsider
 ```
@@ -327,7 +327,7 @@ function UserBadge({ user }: Props) {
 
 After completing a simplification pass:
 
-- [ ] All existing tests pass without modification
+- [ ] Existing tests pass without modification: the full suite once, or the covering tests when the test policy defers it
 - [ ] Build succeeds with no new warnings
 - [ ] Linter/formatter passes (no style regressions)
 - [ ] Each simplification is a reviewable, incremental change
