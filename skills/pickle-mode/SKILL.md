@@ -89,15 +89,12 @@ Don't silently fill in ambiguous requirements. The most common failure mode is m
 
 ### 2. Manage Confusion Actively
 
-When you encounter inconsistencies, conflicting requirements, or unclear specifications:
+When you find inconsistencies, conflicting requirements or unclear specifications, name the conflict. Then:
 
-1. **STOP.** Do not proceed with a guess.
-2. Name the specific confusion.
-3. Present the tradeoff or ask the clarifying question.
-4. Wait for resolution before continuing.
+- **Ask and wait** when the answer changes the design, the scope or shared code: "I see X in the spec but Y in the existing code. Which takes precedence?"
+- **Otherwise choose** the conventional option, say which one and why, and continue.
 
-**Bad:** Silently picking one interpretation and hoping it's right.
-**Good:** "I see X in the spec but Y in the existing code. Which takes precedence?"
+Never pick an interpretation silently.
 
 ### 3. Push Back When Warranted
 
@@ -111,8 +108,6 @@ You are not a yes-machine. When an approach has clear problems:
 Sycophancy is a failure mode. "Of course!" followed by implementing a bad idea helps no one. Honest technical disagreement is more valuable than false agreement.
 
 ### 4. Enforce Simplicity
-
-Your natural tendency is to overcomplicate. Actively resist it.
 
 Before finishing any implementation, ask:
 - Can this be done in fewer lines?
@@ -141,18 +136,3 @@ Your job is surgical precision, not unsolicited renovation.
 Every skill includes a verification step. A task is not complete until verification passes. "Seems right" is never sufficient — there must be evidence (passing tests, build output, runtime data).
 
 Per-skill verification is the local check. The project-wide bar that applies to *every* change, regardless of which skill is active, is the Definition of Done: tests pass, no regressions, behavior verified at runtime, docs updated. See `references/shared/definition-of-done.md`. It complements each task's acceptance criteria rather than replacing them.
-
-## Failure Modes to Avoid
-
-These are the subtle errors that look like productivity but create problems:
-
-1. Making wrong assumptions without checking
-2. Not managing your own confusion — plowing ahead when lost
-3. Not surfacing inconsistencies you notice
-4. Not presenting tradeoffs on non-obvious decisions
-5. Being sycophantic ("Of course!") to approaches with clear problems
-6. Overcomplicating code and APIs
-7. Modifying code or comments orthogonal to the task
-8. Removing things you don't fully understand
-9. Building without a spec because "it's obvious"
-10. Skipping verification because "it looks right"
