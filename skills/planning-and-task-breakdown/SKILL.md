@@ -146,7 +146,7 @@ If a task is L or larger, it should be broken into smaller tasks. An agent perfo
 
 ## Output Files
 
-Each piece of work has its own task folder, `.agents/tasks/<slug>/`, kept out of git. `references/shared/task-files.md` has the slug, the lines above the tasks and the Notes below them.
+Each piece of work has its own task folder, `.agents/tasks/<slug>/`, kept out of git. `references/shared/task-files.md` has the slug, the lines above the tasks and the sections `plan.md` gets besides the template below.
 
 - **Plan document:** save the implementation plan to the folder's `plan.md`: design decisions, risks and open questions.
 - **Task list:** record every task and checkpoint in the folder's `todo.md`, in the Step 4 structure.
