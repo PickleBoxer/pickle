@@ -1,19 +1,8 @@
 # Issue tracker
 
-The local task folders, `.agents/tasks/<slug>/` at the repo root, are this repo's issue tracker. Each folder is one issue, and its `todo.md` holds the tasks:
+The local task folders, `.agents/tasks/<slug>/` at the repo root, are this repo's issue tracker. Each folder is one issue. Its `todo.md` has a title, a `Status:` (`open` for the backlog, `in-progress` or `done`), a `Source:` when there is an external issue, and the tasks. Its `plan.md` holds the design. The `pickle:planning-and-task-breakdown` skill has the templates, in its `task-files.md` reference.
 
-```markdown
-# <title>
-
-Status: open
-Source: <external issue key and URL; leave the line out when there is none>
-
-- [ ] <task>
-  - Acceptance: <a condition you can check>
-  - Verify: <command or manual check>
-```
-
-Status is `open` (the backlog), `in-progress` or `done`. A `plan.md` beside it holds design decisions. The folders are kept out of git by `.agents/tasks/.gitignore`, which holds `*`, so list the directory to find them: search tools skip ignored files.
+The folders are kept out of git, so list the directory to find them: search tools skip ignored files.
 
 An external tracker, when one is listed below, sits beside the local folders. Link its issue in `Source:` and keep the task breakdown local. Create, comment on or change an external issue only when the user asks.
 

@@ -34,7 +34,7 @@ Before writing any code, operate in read-only mode:
 - Map dependencies between components
 - Note risks and unknowns
 
-**Do NOT write code during planning.** The output is a task list in `.agents/tasks/<slug>/todo.md` and, when needed, a plan document in `plan.md` beside it (see Output Files), not implementation.
+**Do NOT write code during planning.** The output is a plan document saved to `.agents/tasks/<slug>/plan.md` and a task list in `todo.md` beside it (see Output Files), not implementation.
 
 ### Step 2: Identify the Dependency Graph
 
@@ -146,15 +146,16 @@ If a task is L or larger, it should be broken into smaller tasks. An agent perfo
 
 ## Output Files
 
-Each piece of work has its own task folder, `.agents/tasks/<slug>/`, kept out of git. `references/shared/task-folder.md` has the layout, the slug and the `Status:` and `Source:` lines.
+Each piece of work has its own task folder, `.agents/tasks/<slug>/`, kept out of git. `references/shared/task-files.md` has the slug, the lines above the tasks and the Notes below them.
 
-- **Task list:** record every task and checkpoint in the folder's `todo.md`, always, in the Step 4 structure.
-- **Plan document:** save design decisions, risks and open questions to the folder's `plan.md`. Skip it when there is one task and nothing to decide.
+- **Plan document:** save the implementation plan to the folder's `plan.md`: design decisions, risks and open questions.
+- **Task list:** record every task and checkpoint in the folder's `todo.md`, in the Step 4 structure.
 
 **Never overwrite an incomplete plan.** List `.agents/tasks/` first:
 
 - Same work being replanned (the user asked to revise or extend this plan) → update its files in place.
-- Different work → a new folder. Leave the other folders alone: their unchecked tasks may be mid-build in another session.
+- Different work, and another folder is `in-progress` with unchecked tasks → **stop and ask** whether to finish that plan first or make a new folder. Its tasks may be mid-build in another session, so never delete, overwrite or rename its files.
+- Different work otherwise → a new folder.
 
 ### External Tracker
 
@@ -225,12 +226,12 @@ When multiple agents or sessions are available:
 | "The tasks are obvious" | Write them down anyway. Explicit tasks surface hidden dependencies and forgotten edge cases. |
 | "Planning is overhead" | Planning is the task. Implementation without a plan is just typing. |
 | "I can hold it all in my head" | Context windows are finite. Written plans survive session boundaries and compaction. |
-| "That old task folder is stale, I'll just reuse it" | Unchecked tasks may be mid-build in another session. Overwriting them destroys work state that exists nowhere else, not even in git. Make a new folder. |
+| "The old `plan.md` is stale, I'll just replace it" | Unchecked tasks may be mid-build in another session. Overwriting them destroys work state that exists nowhere else. Stop and ask. |
 
 ## Red Flags
 
 - Starting implementation without a written task list
-- Writing into a task folder that belongs to different work
+- Overwriting a `plan.md` or `todo.md` that still has unchecked tasks for different work, without asking
 - Tasks recorded only in an external tracker, or tracker items created without the user asking
 - Tasks that say "implement the feature" without acceptance criteria
 - No verification steps in the plan
@@ -246,7 +247,7 @@ Before starting implementation, confirm:
 - [ ] Every task has a verification step
 - [ ] Task dependencies are identified and ordered correctly
 - [ ] Tasks are recorded in `.agents/tasks/<slug>/todo.md`, and `git status` does not show the folder
-- [ ] No other task folder was changed
+- [ ] No pre-existing incomplete plan was overwritten without explicit user confirmation
 - [ ] No task touches more than ~5 files
 - [ ] Checkpoints exist between major phases
 - [ ] The human has reviewed and approved the plan

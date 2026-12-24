@@ -86,7 +86,7 @@ Each run opens a session under **Scheduled** in the sidebar, with the report pat
 
 ### Where tasks live
 
-Every code change you run through `/pickle:pickle-mode`, `/pickle:plan` or `/pickle:build` keeps its tasks in `.agents/tasks/<slug>/`, whatever its size: a `todo.md`, plus a `plan.md` when there is something to decide. The folders are your local issue tracker. They stay out of git through their own `.gitignore`, so they exist only on your machine. The spec, `SPEC.md`, is committed.
+Every code change you run through `/pickle:pickle-mode`, `/pickle:plan` or `/pickle:build` keeps its tasks in `.agents/tasks/<slug>/`, whatever its size: a `todo.md`, plus a `plan.md` when the work is planned. The folders are your local issue tracker. They stay out of git through their own `.gitignore`, so they exist only on your machine. The spec, `SPEC.md`, is committed.
 
 To use Linear, GitHub, GitLab or Jira as well, add it with `/pickle:setup`. Task folders then link to its issues, and pickle writes there only when you ask.
 

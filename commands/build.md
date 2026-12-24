@@ -14,7 +14,7 @@ Invoke the **incremental-implementation** skill (Skill tool, `pickle:incremental
 
 ## Task folder
 
-Tasks live in `.agents/tasks/<slug>/`, as `${CLAUDE_PLUGIN_ROOT}/references/task-folder.md` describes. `plan.md` and `todo.md` below mean the files in the selected folder:
+Tasks live in `.agents/tasks/<slug>/`, as `${CLAUDE_PLUGIN_ROOT}/references/task-files.md` describes. `plan.md` and `todo.md` below mean the files in the selected folder:
 
 - With a slug: that folder.
 - Without one: the only folder whose `todo.md` says `Status: in-progress`, or else the only `open` one. If several match, list them and ask.

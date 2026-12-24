@@ -38,7 +38,7 @@ hooks/                        the mod: hooks.json, register.tsx (welcome band, t
 types/index.d.ts              the mod's state contract, named in plugin.json
 tests/                        the mod's tests, run by `claude plugin test .`
 tsconfig.json                 type-checks hooks/, types/ and tests/ against the engine's types
-references/                   checklists and patterns shared by skills, commands and agents: vendored, except task-folder.md (pickle)
+references/                   checklists and patterns shared by skills, commands and agents: vendored, except task-files.md (pickle)
 commands/                     10 vendored commands (/pickle:build, /pickle:ship, ...)
 agents/                       5 vendored agents (code-reviewer, security-auditor, test-engineer, web-performance-auditor, accessibility-auditor), comment-sicko (pstack)
 LICENSES/                     agent-skills.txt, for every vendored file outside skills/; mattpocock-skills.txt
