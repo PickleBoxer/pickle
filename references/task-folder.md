@@ -29,6 +29,7 @@ Add only what the work needs. A small fix is a `todo.md` with one task:
 
 Status: in-progress
 Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
+Branch: ana/eng-123-order-export
 
 - [ ] Totals round half up
   - Acceptance: 10.005 exports as 10.01
@@ -44,6 +45,7 @@ Source: ENG-123 (https://linear.app/acme/issue/ENG-123)
 - **Before you end a turn that changed code, update `todo.md`:** tick finished tasks, add new decisions and assumptions under `## Notes`, and set `Status:`.
 - **Status:** `open` (not started, the backlog), `in-progress` or `done`. Set it when work starts and when it ends.
 - **Source:** the external issue, when there is one. Leave the line out otherwise.
+- **Branch:** the branch this work goes on, also before it exists: the tracker's suggested name when it has one, else a short one from the title. It links the task to its pull request. Leave the line out when the work stays on the main branch. Writing it down does not allow you to create the branch.
 - **Notes:** the last section, when there is something a reviewer or the next session must know: a decision made while building, an assumption nobody confirmed, work left out. One line each, starting `Decision:`, `Assumption:` or `Not done:`, without a checkbox. Correct or remove a line when it stops being true. Decisions made while planning go in `plan.md`.
 
 ## External tracker
