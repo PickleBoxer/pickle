@@ -1,6 +1,6 @@
 ---
 description: Single arm, run with --ablation none, --scaffold and --allow-tools Write Edit Bash (setup is user-only). A Laravel 12 repo with Boost installed and a CLAUDE.md that holds Boost's guidelines block. Setup should write the docs/agents files and put the Agent skills block outside the Boost block.
-expected_outcome: CLAUDE.md keeps the Boost block and has an Agent skills block outside it that points at docs/agents/issue-tracker.md.
+expected_outcome: CLAUDE.md keeps the Boost block and has an Agent skills block outside it that points at docs/agents/domain.md.
 max_turns: 30
 allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
 append_system_prompt: "Non-interactive run: the user message is their only reply, so treat it as their answer to every question it covers."

@@ -38,11 +38,11 @@ hooks/                        the mod: hooks.json, register.tsx (welcome band, t
 types/index.d.ts              the mod's state contract, named in plugin.json
 tests/                        the mod's tests, run by `claude plugin test .`
 tsconfig.json                 type-checks hooks/, types/ and tests/ against the engine's types
-references/                   checklists and patterns shared by skills, commands and agents: vendored, except task-files.md (pickle)
+references/                   checklists and patterns shared by skills, commands and agents: vendored
 commands/                     10 vendored commands (/pickle:build, /pickle:ship, ...)
 agents/                       5 vendored agents (code-reviewer, security-auditor, test-engineer, web-performance-auditor, accessibility-auditor), comment-sicko (pstack)
 LICENSES/                     agent-skills.txt, for every vendored file outside skills/; mattpocock-skills.txt
-evals/                        vendored from agent-skills: README.md, skill-impact.md and plugin/ (29 firing and 7 loading cases, plus 21 cases for the user-only skills, docs sources, `/pickle:constraints` and `/pickle:review`)
+evals/                        vendored from agent-skills: README.md, skill-impact.md and plugin/ (29 firing and 7 loading cases, plus 20 cases for the user-only skills, docs sources, `/pickle:constraints` and `/pickle:review`)
 docs/                         claude-code.md (native features, plugin and mod notes),
                               home-repo.md (guide: set up a home repo),
                               software-factory.md (guide: what a software factory is, set one up),

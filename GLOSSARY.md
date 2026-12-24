@@ -41,7 +41,7 @@ One extra check a project adds to code review, listed in its `docs/agents/review
 _Avoid_: review pass, reviewer plugin
 
 **Task folder**:
-The folder `.agents/tasks/<slug>/` that holds one piece of work's tasks, plan, research and inputs. Always local and kept out of git; an external tracker issue is linked from it. The spec stays in `SPEC.md`. Layout in `references/task-files.md`.
+The folder `.agents/tasks/<slug>/` that holds one piece of work's tasks and plan. Always local and kept out of git. Format in `skills/planning-and-task-breakdown/references/task-files.md`.
 _Avoid_: scratch folder, work folder, feature folder
 
 ## Evals

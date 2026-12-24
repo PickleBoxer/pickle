@@ -1,4 +1,4 @@
 schema_version: "1.1"
-name: setup-no-remote
+name: setup-domain-docs
 context:
   scaffold_script: fixture.sh

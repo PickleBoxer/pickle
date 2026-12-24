@@ -71,7 +71,7 @@ Build order: identity → billing, notifications → reporting
 
 Start with a high-level vision. Ask the human clarifying questions until requirements are concrete.
 
-From a tracker issue (key or URL), read it with its parent, siblings and comments through `docs/agents/issue-tracker.md`, and copy its acceptance criteria as written.
+From a tracker issue (key or URL), read it with its parent, siblings and comments, and copy its acceptance criteria as written.
 
 **Surface assumptions immediately.** Before writing any spec content, list what you're assuming:
 
@@ -194,7 +194,7 @@ With the validated spec, generate a technical implementation plan:
 
 > Follow the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-and-task-breakdown`) for the dependency-graph mapping and vertical-slicing mechanics behind these steps; it is the canonical source. The bullets above are a lightweight summary; if they ever diverge, `planning-and-task-breakdown` takes precedence.
 >
-> **Output convention:** Record the tasks in `.agents/tasks/<slug>/todo.md` and the plan in `plan.md` beside it, as Output Files in `planning-and-task-breakdown` describes. The folder is kept out of git; the spec stays committed. Downstream commands (`/pickle:build`, etc.) expect these paths.
+> **Output convention:** Save the plan and the task list in `.agents/tasks/<slug>/`, as Output Files in `planning-and-task-breakdown` describes. The spec stays committed. Downstream commands (`/pickle:build`, etc.) expect these paths.
 
 The plan should be reviewable: the human should be able to read it and say "yes, that's the right approach" or "no, change X."
 

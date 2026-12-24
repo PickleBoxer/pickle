@@ -16,8 +16,7 @@ Run the task through pickle's workflow skills. Each skill encodes a process seni
 1. Read the task: the `ARGUMENTS` line at the end of this skill.
 2. Find its phases in the router below, or its shortcut. Tell the user which skills you will use, in order. If the TaskCreate tool is available, add one entry per skill to the task list, in that order. A skill you decide to skip stays on the list with a one-line reason.
 3. Load the first skill with the Skill tool, using the name exactly as written. Load each next skill when its phase starts. Don't work from memory of what a skill says. If you added entries, use TaskUpdate to mark each one `in_progress` when its skill loads and `completed` when its steps are done.
-4. When the task changes code, keep its tasks in `.agents/tasks/<slug>/todo.md`, whatever its size, as `references/shared/task-files.md` describes. Check them off as they pass.
-5. Follow each skill's steps in order. Don't skip verification steps.
+4. Follow each skill's steps in order. Don't skip verification steps.
 
 ## Router
 

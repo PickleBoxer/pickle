@@ -14,13 +14,7 @@ Invoke the **incremental-implementation** skill (Skill tool, `pickle:incremental
 
 ## Task folder
 
-Tasks live in `.agents/tasks/<slug>/`, as `${CLAUDE_PLUGIN_ROOT}/references/task-files.md` describes. `plan.md` and `todo.md` below mean the files in the selected folder:
-
-- With a slug: that folder.
-- Without one: the only folder whose `todo.md` says `Status: in-progress`, or else the only `open` one. If several match, list them and ask.
-- No match in a linked worktree: look in the main checkout, as the reference describes.
-
-Set the status to `in-progress` when you start and `done` when every task is checked off. The folder is kept out of git, so never stage it.
+`plan.md` and `todo.md` below are the files in the task's folder, `.agents/tasks/<slug>/` (format: `${CLAUDE_PLUGIN_ROOT}/skills/planning-and-task-breakdown/references/task-files.md`). Use the folder the slug names. Without a slug, use the only one that is `in-progress`, or else the only `open` one. If several match, list them and ask.
 
 ## Default: one task
 

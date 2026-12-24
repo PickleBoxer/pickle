@@ -14,6 +14,4 @@ Invoke the **planning-and-task-breakdown** skill (Skill tool, `pickle:planning-a
 5. Add checkpoints between phases
 6. Present the plan for human review
 
-Record the tasks in `.agents/tasks/<slug>/todo.md` and the plan in `plan.md` beside it, as Output Files in the skill describes. Put the issue, if there is one, in the `Source:` line.
-
-If another folder is still `in-progress`, ask whether to finish it first or make a new folder. Never overwrite another folder's plan or tasks.
+Save the plan and the task list where Output Files in the skill says.

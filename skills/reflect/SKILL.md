@@ -53,7 +53,7 @@ Output, no preamble, one sentence per cell:
 
 ## 4. Approve
 
-Present the full lists and ask which Accepted rows to apply. The user picks the subset and may change a routing. Backlog items need no approval to list, but filing one does: offer to save each as `.agents/tasks/<slug>/todo.md` with `Status: open`, kept out of git by a `.agents/tasks/.gitignore` that holds `*`. File one in an external tracker only when the user asks, as `docs/agents/issue-tracker.md` describes.
+Present the full lists and ask which Accepted rows to apply. The user picks the subset and may change a routing. Backlog items need no approval to list, but filing one does: offer to save each as `.agents/tasks/<slug>/todo.md` with `Status: open`, kept out of git by a `.agents/tasks/.gitignore` that holds `*`. File one in an external tracker only when the user asks.
 
 ## 5. Apply
 
