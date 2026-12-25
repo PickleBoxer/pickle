@@ -47,6 +47,7 @@ These sit beside the workflow skills: pickle-mode routes to some of them, workfl
 | `no-comments` | user-only | Hands the comments to the `comment-sicko` agent, which deletes every comment outside a short keep list and flags the code a comment was excusing. Fixes the accepted flags and offers a type, test or lint for each claimed constraint | `/pickle:no-comments`, with optional files or a diff |
 | `correct` | user-only | Mines commits, reverts and review comments for mistakes agents repeat, and makes each one impossible at the highest level that works: architecture, then types, lint, a test, docs last. Proves each check fails on a real past mistake. Fixes only the classes you approve | `/pickle:correct`, with an optional mistake class |
 | `no-prose` | user-only | Audits your `AGENTS.md`, `CLAUDE.md`, rules and skills: deletes what restates code, turns enforceable rules into types, lints and tests, and keeps the rest only if an ablation run in separate worktrees shows it helps. Changes and runs only what you approve | `/pickle:no-prose`, with optional files or directories |
+| `automate-me` | user-only | Drafts or updates your own `/<name>-mode` skill from the prompts you typed in this project's past sessions and a few questions. Keeps only patterns seen in two or more sessions, leaves out what your `CLAUDE.md` already says, and writes the skill once you approve it | `/pickle:automate-me`, with optional other project paths |
 
 ### Scheduled reports
 
@@ -108,7 +109,7 @@ Shared checklists (testing, security, performance, accessibility, observability,
 - Commands live under `pickle:`, so `/pickle:review` never clashes with the built-in `/review`.
 - Agent names stay bare, so your own agents can override them.
 - Vendored skills will be trimmed where evals show they are too long or overlap.
-- `typescript-best-practices`, `how`, `why`, `technical-writing`, `unslop`, `blast-radius`, `reflect`, `teach`, `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words` and `no-prose` are added from pstack. `reflect` also takes the environment checks from Matt Pocock's `retro`.
+- `typescript-best-practices`, `how`, `why`, `technical-writing`, `unslop`, `blast-radius`, `reflect`, `teach`, `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words`, `no-prose` and `automate-me` are added from pstack. `reflect` also takes the environment checks from Matt Pocock's `retro`.
 - `codebase-design`, `domain-modeling`, `setup`, `improve-codebase-architecture`, `handoff` and `prototype` are added from Matt Pocock's skills, `prototype` merged with pstack's Prototype playbook. ADRs default to `docs/adr/`.
 
 ## Install
@@ -170,7 +171,7 @@ claude --allowedTools TaskCreate
 
 ## Credits
 
-Built on Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills), with `typescript-best-practices`, `how`, `why`, `technical-writing`, `unslop`, `blast-radius`, `reflect`, `teach`, `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words` and `no-prose` from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), and `codebase-design`, `domain-modeling`, `setup`, `improve-codebase-architecture`, `handoff` and `prototype` from Matt Pocock's [skills](https://github.com/mattpocock/skills). See [CREDITS.md](CREDITS.md).
+Built on Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills), with `typescript-best-practices`, `how`, `why`, `technical-writing`, `unslop`, `blast-radius`, `reflect`, `teach`, `sharpen`, `reframe`, `no-comments`, `correct`, `in-your-own-words`, `no-prose` and `automate-me` from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), and `codebase-design`, `domain-modeling`, `setup`, `improve-codebase-architecture`, `handoff` and `prototype` from Matt Pocock's [skills](https://github.com/mattpocock/skills). See [CREDITS.md](CREDITS.md).
 
 ## License
 

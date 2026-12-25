@@ -63,6 +63,7 @@ const PHASES = [
       ['handoff', 'write the session up for someone else'],
       ['correct', 'make repeated mistakes impossible'],
       ['no-prose', 'turn agent rules into checks'],
+      ['automate-me', 'turn how you work into a skill'],
     ],
   },
   {
